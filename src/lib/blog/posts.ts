@@ -2735,59 +2735,96 @@ Want more free-plan breakdowns? Read [Buffer Free Plan: What You Get, Limits & W
   },
   {
     slug: "self-host-socipub-docker",
-    title: "How to Self-Host Socipub with Docker: Complete 2026 Guide",
-    description: "Self-host Socipub with Docker on any VPS: verified env vars, Supabase migrations, a minimal Dockerfile, plus the publish-queue cron nobody mentions. 2026 guide.",
-    date: "2026-08-11",
+    title: "Self-Hosting Socipub in 2026: What the Repo Actually Ships",
+    description: "The repo has no Dockerfile and no .env.example. Here are the 17 env vars, the 4 migrations, and the publish queue's 10-post ceiling, checked in the code.",
+    date: "2026-11-28",
     readTime: "9 min read",
-    tags: ["self-hosting", "docker", "guide"],
-    content: `Most open source schedulers advertise self-hosting, then bury you in docs written for their own engineering team. Socipub's README assumes you already know how to glue Next.js, Supabase, and OAuth together — so this guide works from the repository itself: the four migrations, the environment variables, and the API route that actually delivers scheduled posts. Everything below is checked against the code, nothing invented.
+    tags: ["self-hosting", "nextjs", "guide"],
+    content: `Most open source schedulers advertise self-hosting, then hand you docs written by the team that already knows the stack. This repository makes the same promise and opens its README with \`pnpm install\` followed by \`cp .env.example .env.local\` - a file that is not in the repo.
 
-## What Self-Hosting Socipub Actually Requires
+I cloned it this week and counted what a self-hoster actually needs: migrations, environment variables, the single route that publishes scheduled posts. Three things this page told you earlier were wrong, and they are corrected below. Every number here was read out of the code, not off a pricing page.
 
-Socipub is a Next.js 16 app (React 19) with a Supabase PostgreSQL backend. Self-hosting means reproducing three connected pieces, and all three are free-tier friendly:
+## What the repository ships, counted
 
-1. **A Supabase project.** The Supabase free tier fits comfortably: 500 MB database, two active projects. Socipub's schema ships as four migrations in the repo — \`001_profiles\`, \`002_social_accounts\`, \`003_posts\`, \`004_ai_credits\` — which you run against your project. That's the entire database layer; there's no separate DB server to babysit.
+Five findings decide whether this is an evening or a weekend.
 
-2. **A Next.js deployment.** The frontend is a standard Next.js 16 app. The simplest path is a Vercel project pointed at your repo with the environment variables set. Because the whole app is just frontend + Supabase, any Node host works — the "Docker" part of self-hosting is only about containerizing the Next.js process, not the database. The repo has no drop-in \`docker-compose.yml\`, so if you want containers you'd wrap the Next.js build yourself; the database stays managed on Supabase either way.
+| Item | What is actually in the repo | What it means for you |
+|---|---|---|
+| Containers | No \`Dockerfile\`, no \`docker-compose.yml\` | You wrap the Next.js process yourself, or run without containers |
+| Env template | No \`.env.example\`; \`git ls-files\` returns no env file, and \`.gitignore\` line 34 excludes \`.env*\` | Assemble \`.env.local\` from the source, see next section |
+| Migrations | 4 SQL files: \`001_profiles\`, \`002_social_accounts\`, \`003_posts\`, \`004_ai_credits\` | Four pastes into the Supabase SQL editor, in that order |
+| Env vars | 17, counted by grepping \`process.env\` across \`src/\` | Not 26, which an earlier version of this page claimed |
+| Scheduler trigger | One route, \`GET /api/publish-queue\` | No \`vercel.json\` anywhere, so nothing calls it on a schedule |
 
-3. **Social OAuth credentials.** You need Twitter/X and LinkedIn developer app credentials. Those come from the platform developer portals and go into the environment variables, one pair per network — and there is no way around this, because posting to either platform requires an authorized token. Budget the API review time; platform approvals, not the code, are usually the slow step.
+The container row deserves a straight sentence instead of a footnote. Socipub is a Next.js 16 app on React 19, with Supabase doing the database work. The Docker story people expect - one compose file, database included - was never in this repo, and this page used to imply otherwise. Want containers anyway? Write a short Dockerfile around \`next build\` and keep Supabase managed somewhere else. That is the whole container story, and it is not what the old version of this guide promised.
 
-## The 26 Environment Variables, Grouped
+## The environment file you have to assemble
 
-| Group | Variables | Purpose |
-|-------|-----------|---------|
-| Supabase | \`SUPABASE_SERVICE_ROLE_KEY\`, \`NEXT_PUBLIC_SUPABASE_URL\`, \`NEXT_PUBLIC_SUPABASE_ANON_KEY\` | Database connection; the public URL/anon key are safe in the client build |
-| Twitter | \`TWITTER_CLIENT_ID\`, \`TWITTER_CLIENT_SECRET\` | OAuth for posting to X |
-| LinkedIn | \`LINKEDIN_CLIENT_ID\`, \`LINKEDIN_CLIENT_SECRET\` | OAuth for posting to LinkedIn |
-| Payment | \`CREEM_API_KEY\`, \`CREEM_WEBHOOK_SECRET\`, five \`CREEM_PRODUCT_*\` price IDs | Creem checkout and webhook verification; set the product IDs to the ones you created in your Creem dashboard |
-| App | \`NEXT_PUBLIC_APP_URL\`, \`OPENCODE_API_KEY\` | Canonical app URL for OAuth callbacks; AI backend key |
+README points at a template that is not there, so generate your own list rather than hunting for one:
 
-Sixteen of the twenty-six are straightforward copies from dashboards. The decision points are the five Creem product IDs (matching your own price book) and the two OAuth secret pairs.
+- \`grep -rhoE 'process.env.[A-Z_0-9]+' src | sed 's/process.env.//' | sort -u\`
 
-## The Posting Route Worth Knowing
+Seventeen names come back. They group cleanly:
 
-The scheduled post is delivered by an API route that reads the \`posts\` table (migration \`003\`) and calls the network API for each due post with the account's stored token. If a post fails, it stays in the table in a retryable state rather than silently vanishing. When you're debugging a self-hosted setup, start here: check that the service-role key can read \`posts\`, confirm the token is fresh, and look at the route's logs for the exact error.
+| Group | Variables | Notes |
+|---|---|---|
+| Supabase | \`NEXT_PUBLIC_SUPABASE_URL\`, \`NEXT_PUBLIC_SUPABASE_ANON_KEY\`, \`SUPABASE_SERVICE_ROLE_KEY\` | The service role key bypasses row-level security; server-side only |
+| X | \`TWITTER_CLIENT_ID\`, \`TWITTER_CLIENT_SECRET\` | From the X developer portal |
+| LinkedIn | \`LINKEDIN_CLIENT_ID\`, \`LINKEDIN_CLIENT_SECRET\` | LinkedIn app with sharing enabled |
+| Creem | \`CREEM_API_KEY\`, \`CREEM_WEBHOOK_SECRET\`, \`CREEM_PRODUCT_PRO_MONTHLY\`, \`CREEM_PRODUCT_PRO_YEARLY\`, \`CREEM_PRODUCT_TEAM_MONTHLY\`, \`CREEM_PRODUCT_TEAM_YEARLY\`, \`CREEM_PRODUCT_AI_CREDITS\` | Five product IDs point at your own price book; skip all of them if you never turn billing on |
+| App | \`NEXT_PUBLIC_APP_URL\`, \`OPENCODE_API_KEY\`, \`NEXT_PUBLIC_GA_ID\` | \`APP_URL\` must be the exact public origin or OAuth returns a mismatch. Analytics is optional |
 
-## What Changes vs. the Cloud Version
+Eleven of the seventeen are dashboard copy-paste. The real decisions are the two OAuth secret pairs and, if billing stays on, the five Creem IDs.
 
-| Aspect | Cloud | Self-hosted |
-|--------|-------|-------------|
-| Data location | EU region (Frankfurt) | Your Supabase region, your choice |
-| Effort to start | Sign up, connect accounts | Run migrations, configure 26 env vars, two OAuth approvals |
-| Cost at small scale | Free tier (5 posts/mo) | Supabase free + Vercel free (subject to their limits) |
-| Maintenance | None | You own deploys, env changes, and migration updates |
-| AI features | Included | Work once \`OPENCODE_API_KEY\` is set |
+## The publish queue has a ceiling of ten
 
-The honest trade-off: self-hosting buys you data locality and zero per-seat pricing, and it costs you setup time and ongoing maintenance. For a solo creator the cloud free tier is usually enough; self-hosting starts to pay when data residency is a requirement or you want unlimited posting under your own infrastructure.
+Nobody writes about this part, because it only shows up after you deploy.
 
-## Getting Started
+Every scheduled post waits for a hit on \`GET /api/publish-queue\`. That route selects rows where \`status = 'scheduled'\` and \`scheduled_at\` is in the past, then takes at most ten of them per invocation. Each row gets its content pushed to every account listed in its \`platforms\` array before being flipped to \`published\` with a timestamp.
 
-1. Create a Supabase project and run the four migrations in order.
-2. Create Twitter and LinkedIn developer apps and note the client IDs/secrets.
-3. Deploy the Next.js app to Vercel and set all 26 environment variables.
-4. Connect an account in the UI and schedule a test post.
+Three consequences worth planning around:
 
-For the privacy and compliance side of running your own instance, see our [GDPR guide](/blog/gdpr-compliant-social-media-tool). The argument for owning the stack instead of renting it runs through [Why Open Source Social Media Matters](/blog/why-open-source-social-media-matters), and the [ten open source tools we run](/blog/open-source-tools-indie-hackers) covers the rest of the stack. And if you'd rather skip the setup entirely, the [cloud version](/pricing) reaches the same scheduling features in five minutes.`.trim(),
+- **Tick frequency sets your ceiling.** Ten posts per call, so a fifteen-minute cron tops out near ninety-six an hour. Stack fifteen posts into one hour and five of them wait for the next tick. There is no \`order by\` in the query, so which five wait is not something you control.
+- **A failed post leaves the queue permanently.** When any single account in the fan-out fails, the row is written as \`status = 'failed'\` with \`published_at\` left null. The route only ever selects \`scheduled\`, so that row never comes back. No retry loop exists in the code. You reset it by hand and let the next tick pick it up.
+- **It ships without authentication.** No secret check on the route, which means anyone who learns the path can flush everything already due. Put a header check in front of it at the edge, or keep the path unlisted.
+
+Content supports less than the editor suggests, too. X posts go out through \`POST /2/tweets\` as one tweet: no thread stitching, no media. LinkedIn goes through \`/v2/ugcPosts\` with \`shareMediaCategory: "NONE"\`, text only. Better to know that before you build a calendar on it.
+
+## OAuth: two callbacks and a ten-minute cookie
+
+Register both redirect URIs exactly as written, with your own origin:
+
+- \`{NEXT_PUBLIC_APP_URL}/api/auth/twitter/callback\`
+- \`{NEXT_PUBLIC_APP_URL}/api/auth/linkedin/callback\`
+
+The flow is PKCE. The start route generates a \`crypto.randomUUID()\` state plus thirty-two random bytes as the verifier, stores both in \`httpOnly\`, \`secure\` cookies with \`maxAge: 600\`, then redirects. Ten minutes is your whole window to clear the platform consent screen; a stale cookie means starting over. A trailing slash in \`APP_URL\` breaks the match silently, so check that first when a callback fails.
+
+## What the cloud version actually is
+
+Accuracy matters more here than the comparison table. The repository's own README lists the production Supabase project as \`us-west-2\`. An earlier version of this article said the hosted build runs in the EU, in Frankfurt. That was wrong, and no EU hosting option exists in the codebase today.
+
+The reason to self-host is narrower than marketing likes to claim. You pick the region yourself (an EU Supabase project, if EU residency is the requirement), you drop the monthly meter, and you can read the code that touches your tokens.
+
+| | Cloud | Self-hosted |
+|---|---|---|
+| Data location | Supabase \`us-west-2\` | Your Supabase project and region |
+| Setup | Connect two accounts, five minutes | Four migrations, 17 env vars, two OAuth apps |
+| Cost | Free tier is 5 posts a month on X and LinkedIn; Pro $19; Team $49 for five seats | Supabase free tier plus your host |
+| Queue trigger | Already wired | You build it and monitor it |
+| Maintenance | None | Deploys, env changes, migration updates are yours |
+| AI rewrite and translate | Included | Works once \`OPENCODE_API_KEY\` is set |
+
+Five posts a month is a real limit and I will not dress it up. Publish a handful of times a week and the cloud free tier does the same job as a self-hosted box, with one less developer app to register. Self-hosting starts paying when volume grows, when a policy names the region, or when you want the option to keep publishing after a vendor decision you disagree with.
+
+## Getting started, in the order that works
+
+1. Create the Supabase project, run \`001\` through \`004\` in the SQL editor.
+2. Build \`.env.local\` from the seventeen names above; point \`NEXT_PUBLIC_APP_URL\` at the exact origin.
+3. Register both OAuth apps with the callbacks above and paste the four secrets.
+4. Deploy, connect an account, schedule one post a few minutes out.
+5. Hit \`GET /api/publish-queue\` from cron, an uptime pinger, or your host's scheduler, then watch the row flip to \`published\`.
+
+Stuck on the deployment side? The [GDPR guide](/blog/gdpr-compliant-social-media-tool) covers what to verify once your own instance holds the tokens, [why open source matters](/blog/why-open-source-social-media-matters) makes the ownership argument, and [the open source stack we run](/blog/open-source-tools-indie-hackers) fills in the rest of the tooling. Would rather skip the four migrations entirely? The [cloud plan](/pricing) runs this same scheduling code.`.trim(),
   },
   {
     slug: "social-media-calendar-template",
