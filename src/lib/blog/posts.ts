@@ -300,7 +300,7 @@ Buffer also ships proper mobile apps, digs deeper into analytics once you pay, a
 
 ## Where the Open Source Case Actually Holds
 
-A scheduler holds two things worth caring about: your unpublished copy and the OAuth tokens to your accounts. On Buffer both live on US infrastructure under Buffer's DPA. On Socipub the hosted build runs in the EU, and the MIT-licensed build can run on a Supabase project you control — the [Docker walkthrough](/blog/self-host-socipub-docker) takes about twenty minutes, and the [GDPR checklist](/blog/gdpr-compliant-social-media-tool) lists what to verify afterwards.
+A scheduler holds two things worth caring about: your unpublished copy and the OAuth tokens to your accounts. On Buffer both live on US infrastructure under Buffer's DPA. On Socipub the hosted build runs on Supabase in us-west-2, and the MIT-licensed build puts the database in a Supabase project whose region you pick — the [self-hosting notes](/blog/self-host-socipub-docker) cover what the repo actually ships, and the [GDPR checklist](/blog/gdpr-compliant-social-media-tool) lists what to verify afterwards.
 
 If your buyer asks where drafts live and you cannot name a region you picked yourself, open source stops being ideology and becomes procurement. Buffer cannot sell you that, at any tier, on any pricing page.
 
@@ -318,139 +318,68 @@ Do the same reading on the [Postiz head-to-head](/blog/buffer-vs-postiz), plus t
   },
   {
     slug: "schedule-twitter-linkedin-one-click",
-    title: "How to Schedule Posts to Twitter/X and LinkedIn Simultaneously (2026 Guide)",
-    description: "Step-by-step guide to scheduling cross-platform posts on Twitter/X and LinkedIn at the same time. Learn how to save hours each week with Socipub's multi-platform scheduler, including character optimization and AI-powered rewriting.",
-    date: "2026-07-06",
-    readTime: "5 min read",
-    tags: ["tutorial", "scheduling", "twitter", "linkedin", "guide"],
-    content: `
-Posting the same update to Twitter and LinkedIn separately is one of the biggest time-wasters in social media management. You write the content twice, adjust formatting twice, and schedule twice. Multiplied across a week of content, that's hours of redundant work.
+    title: "Scheduling to X and LinkedIn at Once: What Actually Breaks",
+    description: "One composer, two networks, two counting rules. We measured both and read the publish code: the failure that only surfaces after one side goes live.",
+    date: "2026-11-29",
+    readTime: "7 min read",
+    tags: ["tutorial", "scheduling", "twitter"],
+    content: `Most cross-posting advice stops at "write once, publish twice". We ship a scheduler that publishes to exactly two networks, so we sat down with a counter and the actual sending code, and the two disagreed in ways worth writing down. A post that fits the box can be rejected by X while LinkedIn already has it live.
 
-Socipub solves this with **multi-platform scheduling** - write once, publish to Twitter/X and LinkedIn simultaneously.
+## The two networks count in different currencies
 
-## Why Cross-Platform Scheduling Matters
+X counts weighted characters. Latin letters, digits and common punctuation cost one. Emoji cost two. Every CJK character, Chinese or Japanese or Korean, also costs two, which caps a full-CJK post at 140 characters. A URL is flattened to 23 no matter how long it really is.
 
-| Approach | Time per Post | Weekly (10 posts) | Monthly |
-|----------|:------------:|:-----------------:|:-------:|
-| Manual (separate) | 8-10 min | 80-100 min | ~6 hours |
-- Socipub (simultaneous) | 3-4 min | 30-40 min | ~2 hours |
+LinkedIn just counts characters and stops at 3,000, a number that comes from its legacy post schema. A URL there costs its full length.
 
-**Time saved: ~4 hours/month** - time you can spend creating better content.
+Four realistic posts, measured with those rules:
 
-## Step-by-Step: Schedule to Twitter and LinkedIn at Once
+| Post | Plain chars (LinkedIn) | Weighted chars (X) | Result |
+|:-----|:----------------------:|:------------------:|:-------|
+| English, one link | 167 | 119 | both accept |
+| English, LinkedIn length | 379 | 347 | X rejects |
+| Chinese, one link | 233 | 365 | X rejects |
+| English, two links | 207 | 137 | both accept |
 
-### Prerequisites
-- A [Socipub account](/sign-up) (Free plan works for this tutorial)
-- Twitter/X account connected
-- LinkedIn account connected
+Read the first row twice. The same text is 167 characters to LinkedIn and 119 to X, because a 67-character link collapses to 23. Links are almost free on X and expensive on LinkedIn, which is the reverse of how most people budget their copy.
 
-### Step 1: Connect Your Accounts
+Row three is the expensive one. Two hundred and thirty-three Chinese characters weigh 365 on X, more than a third over the ceiling. Put it the other way: 140 CJK characters land on exactly 280, so a competent two-sentence Chinese paragraph can overflow a network that looks like it allows 280.
 
-1. Log in to your Socipub dashboard
-2. Navigate to **Accounts** (sidebar)
-3. Click **Connect Twitter/X** → Authorize via OAuth
-4. Click **Connect LinkedIn** → Authorize via OAuth
+None of this appears in the composer. Both editors show a counter, and the counter is right about its own network and silent about the other one.
 
-Each connection uses secure OAuth 2.0 - Socipub never sees your social media passwords.
+## What one scheduled row does when it reaches both APIs
 
-![Socipub accounts dashboard showing connected Twitter and LinkedIn accounts]
+A row in our posts table holds one content string plus an array of account ids. The queue handler pulls rows where status is scheduled and the timestamp has passed, ten at a time, then walks the accounts and calls a per-platform function for each. Twitter gets POST /2/tweets with the text. LinkedIn gets POST /v2/ugcPosts with the same text, no rewriting, no truncation, no second guess.
 
-### Step 2: Create a New Post
+Nothing in that path checks length before sending. The editor's counter is a hint; the API is the judge.
 
-Go to **Create Post** in the sidebar. You'll see a clean editor with:
+Now watch what happens when the two disagree. The loop tracks a single all_ok flag, and if any account fails, the row is written back as failed with published_at left null. The network that succeeded has already published. The queue only ever selects status scheduled, so nothing retries that row either. You end up with a database record saying "failed" about a post that half your audience can read, and a second copy of the same text queued by hand risks looking like spam when it lands on the network that already had it.
 
-- **Content field** - Write your post
-- **Platform selector** - Choose which accounts to publish to
-- **Character counter** - Real-time limits per platform
-- **Media upload** - Images and links
-- **AI tools** - Rewrite, translate, or optimize
+Two smaller findings from the same file. The LinkedIn call names the author as urn:li:person, so a company page cannot be a target through this path even with the right permissions, and it sends shareMediaCategory NONE, text only. The X call attaches no media either. Schedule a cross-post expecting an image to ride along and both sides quietly drop it.
 
-### Step 3: Select Multiple Platforms
+The LinkedIn endpoint is also on a clock. LinkedIn labels /v2/ugcPosts as legacy and points new work at POST /rest/posts, which requires a Linkedin-Version header in YYYYMM form; the 202511 version it replaced went dark on 16 November 2026. Our publish call still sends only X-Restli-Protocol-Version, which is the older, header-light way of doing it.
 
-Check both **Twitter/X** and **LinkedIn** in the platform selector. The editor now shows:
+One more moving part people forget: the 280 ceiling in X's API reference reads "at most 280 characters unless the account has X Premium". X's help centre puts the Premium composer ceiling at 25,000. So the same scheduled row can be fine for a Premium account and fatal for the colleague's free one, on the same team plan.
 
-- Twitter limit: **280 characters** (or up to 25,000 with X Premium)
-- LinkedIn limit: **3,000 characters**
+## Three ways to run X and LinkedIn together
 
-The character counter updates dynamically, warning you if content exceeds any platform's limit.
+| Setup | What you gain | What it costs |
+|:------|:--------------|:--------------|
+| Write twice, by hand | each post gets native rules and native tone | two schedules to babysit, and the second draft drifts away from the first within a week |
+| One composer, identical text | one write, one schedule, one place to fix a typo | an English post past 280 weighted dies on X after LinkedIn published; a Chinese post caps at 140 |
+| One composer, two rows | each network gets the length it wants | content lives per row, so you maintain two drafts, because one row cannot hold two versions |
 
-### Step 4: Optimize for Each Platform
+Row two is what most tools sell, and it works fine while your posts stay short and English. Real talk: the day you finally write the 300-word LinkedIn post you have been meaning to write, you paste it into the box, hit schedule, and find out about weighting rules from a red badge you will assume is a browser glitch.
 
-**Twitter/X tips:**
-- Keep it under 280 characters for maximum engagement
-- Use 1-2 relevant hashtags
-- Include a clear call-to-action
-- Add an image for 2x more engagement
+Row three is what I use for anything long. Two rows, same idea, different lengths, and the X version links back to the LinkedIn version when the argument needs the extra 2,700 characters.
 
-**LinkedIn tips:**
-- Longer form content performs better (150-300 words)
-- Lead with a hook in the first 2 lines
-- Use line breaks for readability
-- Include a question to drive comments
+## The pre-flight check that costs ninety seconds
 
-### Step 5: Schedule or Publish Now
+1. Draft for X first. If the idea cannot survive 280 weighted characters, it is not one post, it is two, and you may as well learn that before writing 900 words.
+2. Count the link as 23 on X and as its real length on LinkedIn. A long URL costs 70 of LinkedIn's 3,000 and 23 of X's 280, so the same link is cheap where you have no room and costly where you have plenty.
+3. If the copy is Chinese, divide the character count in half and compare that to 280. Two hundred characters is already over budget.
+4. Schedule the long version as its own row, then read the result per network after publishing. Row-level status hides which side actually went out, and that is the one number you need when a post looks missing.
 
-Two options:
-
-- **Publish Now** - Posts go live immediately on both platforms
-- **Schedule** - Choose a date and time. Socipub will deliver the post automatically, even if you're offline
-
-For batch scheduling, use the **[Calendar View](/scheduling)** to drag and drop posts across your month.
-
-## Pro Tips for Cross-Platform Posting
-
-### 1. Use AI Rewrite for Platform-Specific Tone
-
-Twitter favors concise, punchy text. LinkedIn rewards thoughtful, professional content. Socipub's **AI Rewrite** feature adapts your message for each platform's audience:
-
-- **Original:** "Just launched our open source social media scheduler. Check it out."
-- **Twitter version:** "🚀 We're open source now! Schedule Twitter & LinkedIn posts for free. → [link]"
-- **LinkedIn version:** "After months of development, we're thrilled to announce that Socipub is now fully open source under MIT. Here's what this means for creators and teams..."
-
-### 2. Schedule During Peak Hours
-
-Different platforms have different optimal posting times:
-
-| Platform | Best Times (your audience's timezone) |
-|----------|---------------------------------------|
-| Twitter/X | 8-10 AM, 12-1 PM, 5-6 PM (weekdays) |
-| LinkedIn | 7-9 AM, 12-1 PM, 5-6 PM (Tue-Thu best) |
-
-Socipub's AI analyzes your past engagement to suggest personalized optimal times.
-
-### 3. Plan in Batches, Not One-by-One
-
-The most efficient workflow:
-
-1. **Block 1 hour on Monday** - Plan all posts for the week
-2. **Write in the editor** - Use Socipub's Create Post page
-3. **Schedule everything** - Posts auto-publish throughout the week
-4. **Monitor and engage** - Respond to comments during active hours
-
-## Common Pitfalls to Avoid
-
-❌ **Posting identical text** - Each platform has different audience expectations
-❌ **Ignoring character limits** - Always check Twitter's 280-char limit before posting
-❌ **Posting at the wrong time** - LinkedIn engagement drops sharply after 5 PM
-❌ **Not including visuals** - Tweets with images get 2x more engagement
-
-## Automate Your Entire Workflow
-
-Socipub's **[Publishing Queue](/scheduling)** takes batch scheduling further:
-
-- Set up recurring content templates
-- Queue weeks of content at once
-- Auto-post during your optimal time windows
-- Get notified when engagement spikes
-
-## Ready to Save Hours Each Week?
-
-[Start scheduling with Socipub free](/sign-up) - connect Twitter and LinkedIn, write your first cross-platform post in under 2 minutes. No credit card needed.
-
-<div class="prose-notice">
-<strong>Pro tip:</strong> Use the AI Rewrite feature to adapt one piece of content for both platforms in seconds. It's included in the Free plan.
-</div>
-    `.trim(),
+Socipub publishes to X and LinkedIn from one MIT-licensed codebase, and the queue behaviour above is what the code does today, partial publishes included. The [batch scheduling walkthrough](/blog/batch-schedule-weekly-content-twitter-linkedin) covers filling a week in one sitting; the [self-hosting notes](/blog/self-host-socipub-docker) cover what the repo does and does not ship if you would rather run the queue yourself. If you are still choosing between paid schedulers, the [Buffer teardown](/blog/buffer-alternative-open-source) prices the per-channel model and the [plans comparison](/blog/free-social-media-scheduler-plans-compared) lines up every free tier we could verify. Ready to test it on your own two accounts? The [free plan](/pricing) covers five posts a month with no card, and [signing up](/sign-up) takes about a minute.`.trim(),
   },
   {
     slug: "hootsuite-free-alternative",
@@ -1164,7 +1093,7 @@ Three ways this system collapses, all fixable:
 
 ## Start This Week
 
-Open your calendar, block 30 minutes, and theme out the next five days. Then [connect Socipub](/login) and queue the week in one sitting — the whole point is to do social media weekly instead of daily.`.trim(),
+Open your calendar, block 30 minutes, and theme out the next five days. Then [connect Socipub](/login) and queue the week in one sitting — the whole point is to do social media weekly instead of daily. One last check before the batch goes in: X and LinkedIn do not count the same text the same way, and [what breaks when one post hits both APIs](/blog/schedule-twitter-linkedin-one-click) is worth five minutes if any post in the batch runs long.`.trim(),
   },
   {
     slug: "socialbee-alternative-open-source",
