@@ -119,7 +119,7 @@ I opened eight official pricing pages on November 13, 2026 and copied the limits
 
 **SocialPilot.** Two tiers, a 14-day trial banner across the top, no free entry point. One quirk worth knowing if you check it yourself: loading the pricing page from our server returned rupee pricing, so the numbers you see depend on where your IP resolves.
 
-All three still rank for "[tool] free plan" and a lot of 2026 comparison articles still describe tiers that no longer exist. Check the vendor's own page before you trust a list, including this one. I re-verify monthly.
+All three still rank for "[tool] free plan" and a lot of 2026 comparison articles still describe tiers that no longer exist. Check the vendor's own page before you trust a list, including this one. I re-verify monthly. Sprout Social is missing from this comparison for a plainer reason: there has never been a free tier to test, and its entry plan sits at a different scale, which the [Sprout Social cost breakdown](/blog/sprout-social-alternative-open-source) prices out per seat.
 
 ## The five survivors, and how each one meters "free"
 
@@ -564,144 +564,97 @@ If your data policy says "EU-only and auditable", cloud handles it — EU hostin
   },
   {
     slug: "sprout-social-alternative-open-source",
-    title: "Sprout Social Alternative: Open Source Social Media Scheduler for Indie Hackers (2026)",
-    description: "Sprout Social costs $249/mo and is built for enterprises. Socipub is the free open source alternative for indie hackers and small teams — self-hosted, unlimited posts, zero per-seat pricing. Compare features and make the switch.",
-    date: "2026-07-13",
-    readTime: "6 min read",
-    tags: ["alternatives", "comparison", "sprout-social", "open-source"],
+    title: "Sprout Social Alternative (2026): The $79 Tier Nobody Quotes",
+    description: "Sprout Social's real entry plan is $79 per seat monthly on annual billing, not the $249 most posts quote. Tier math, seat multipliers, and where MIT code wins.",
+    date: "2026-11-30",
+    readTime: "8 min read",
+    tags: ["alternative", "comparison", "sprout-social"],
     content: `
-Sprout Social is one of the most powerful social media management platforms available, but it comes with enterprise-level pricing that starts at $249/month. For indie hackers, solo creators, and small teams, that price tag is hard to justify — especially when you only need Twitter/X and LinkedIn scheduling.
+Sprout Social's cheapest real plan costs $79 per seat per month, and that number only exists if you pay for a full year up front. The $249 that most comparisons quote is Standard billing month to month, one tier above the entry plan. I pulled the whole ladder off sproutsocial.com/pricing on 30 November 2026, and the two price columns tell different stories about who should be shopping here at all.
 
-Socipub offers a fundamentally different approach: open source, self-hostable, and free to start. Here's a detailed comparison to help you decide which platform fits your actual needs (and budget).
+## What Sprout Social charges today, both columns
 
-## Sprout Social vs Socipub: At a Glance
+Sprout publishes two prices per tier and shows only the annual figure on the card, in large type, with the monthly figure as an italic footnote underneath.
 
-| Feature | Sprout Social Standard | Sprout Social Professional | Socipub Free | Socipub Pro |
-|---------|:---------------------:|:-------------------------:|:-----------:|:----------:|
-| Monthly Price | **$249/mo** | **$399/mo** | **$0** | **$19/mo** |
-| Social Profiles | 5 | Unlimited | 2 | Unlimited |
-| Users | 1 | 1 | 1 | 1 |
-| Scheduled Posts | Unlimited | Unlimited | 5/mo | Unlimited |
-| Open Source | ❌ Proprietary | ❌ Proprietary | ✅ MIT | ✅ MIT |
-| Self-Hosting | ❌ Not available | ❌ Not available | ✅ Docker | ✅ Docker |
-| AI Scheduling | ✅ | ✅ Enhanced | ❌ | ✅ |
-| AI Rewrite | ❌ | ❌ | ❌ | ✅ |
-| EU Data Hosting | ❌ US only | ❌ US only | ✅ | ✅ |
-| API Access | ✅ Limited | ✅ Limited | ✅ Full | ✅ Full |
-| LinkedIn Support | ✅ | ✅ | ✅ | ✅ |
-| Twitter/X Support | ✅ | ✅ | ✅ | ✅ |
+| Plan | Card price (billed annually) | Month-to-month | Penalty | Profiles |
+|:-----|:----------------------------:|:--------------:|:-------:|:--------:|
+| Essentials | **$79**/seat/mo | $99 | +25.3% | 5 |
+| Standard | **$199**/seat/mo | $249 | +25.1% | 5 |
+| Professional | **$299**/seat/mo | $399 | +33.4% | Unlimited |
+| Advanced | **$399**/seat/mo | $499 | +25.1% | Unlimited |
+| Enterprise | Custom | Custom | — | Custom |
 
-> **Bottom line:** Sprout Social is enterprise-grade and priced accordingly. Socipub delivers the core scheduling features that indie hackers and small teams actually need — at 93% less cost.
+The penalty column is not uniform, which is the first thing that surprised me. Three tiers sit near 25%. Professional charges 33.4% more for the same plan month to month, a $100 per seat per month jump, and the page badge still reads minus 25%. That badge rounds the annual discount, not the monthly surcharge, so the tier that punishes commitment-free billing hardest carries the badge that looks least scary.
 
-## Why Sprout Social Might Be Overkill
+I read those four prices out of the JSON object embedded in the page, because the rendered cards put the annual number at 40px and the monthly number at 13px italic. The small one is what you pay if you will not sign a twelve-month term. On Professional it is $399 a seat, not $299.
 
-### 1. Enterprise Pricing for Individual Needs
+## The $249 story, and the tier below it
 
-Sprout Social's pricing tiers:
+Essentials is newer than most write-ups, and it is the plan a solo operator should compare against. Five social profiles, optimal send times, profile and post-level reporting, and the Trellis AI agent at 100 credits per seat per month. For a wider sweep of what each rival gives away at the bottom of the ladder, the [free scheduler plans comparison](/blog/free-social-media-scheduler-plans-compared) covers eight vendors.
 
-| Plan | Price | Best For |
-|------|:----:|:--------:|
-| Standard | $249/mo | 1 user managing up to 5 profiles |
-| Professional | $399/mo | Unlimited profiles, competitive reports |
-| Advanced | $499/mo | Digital asset library, review management |
-| Enterprise | Custom | Full platform, dedicated support |
+Standard jumps to $199, and the $120 step per seat per month buys a consolidated inbox with collaboration tools, keyword and location monitoring with ten brand keywords per group, and review management. That is $1,440 per seat per year for an inbox, ten keywords and a review queue. If your social work runs outbound, meaning you post and log off, it is the most expensive line on the invoice and the easiest one to cut.
 
-For a solo creator who primarily posts to Twitter and LinkedIn, paying $249/month for five social profiles makes little financial sense. At Socipub's Pro pricing ($19/mo), you'd save **$2,760/year** while getting the features you actually use.
+An open source scheduler sells none of those three. It sells the posting half of the job for a flat fee, which is why the honest comparison starts at the bottom of the ladder rather than the middle.
 
-### 2. Feature Bloat
+## Seats multiply, flat plans do not
 
-Sprout Social is packed with enterprise features that most indie hackers never touch:
+Every tier is priced per seat with no volume step anywhere on the page. A second team member is another full $199, and a third is another one after that.
 
-- **Competitive reporting** - Track competitors' social performance
-- **Digital asset library** - Enterprise DAM integration
-- **Review management** - Google My Business and Facebook review monitoring
-- **Bot scoring** - Identify fake followers at scale
-- **Custom workflow approvals** - Multi-step content approval chains
+| Scenario | Annual billing | Month-to-month |
+|:---------|---------------:|---------------:|
+| Sprout Standard, 3 seats | **$7,164**/yr | $8,964/yr |
+| Sprout Professional, 3 seats | $10,764/yr | $14,364/yr |
+| Sprout Advanced, 1 seat (API) | $4,788/yr | $5,988/yr |
+| Socipub Team, 5 seats, API included | **$488**/yr | $588/yr |
 
-These are valuable for large marketing teams managing dozens of brands. For a solo founder building a personal brand on Twitter and LinkedIn, they're unnecessary complexity.
+Three people on Standard land at $7,164 a year against $488 for a five-seat flat plan, roughly fifteen times the price for the scheduling half of the work. The [full vendor cost comparison](/blog/socipub-vs-paid-tools-cost-comparison) runs similar arithmetic across eight paid tools. Solo is a narrower gap: Essentials at $948 a year against $189 for Pro, closer to five times.
 
-### 3. No Self-Hosting
+A twelve-person social team should not read those ratios as a bargain waiting to happen. Per-seat pricing is the product working as designed when the work is measured per person, per approval chain, per client report. The trap is a three-person team buying enterprise maths for a two-platform queue.
 
-Sprout Social is SaaS-only with no self-hosting option. Your data, social tokens, and analytics live on their US-based servers. There's no way to:
+## Two price axes the cards hide
 
-- Host within the EU for GDPR compliance
-- Run an air-gapped instance for security requirements
-- Audit the backend data handling
-- Customize the codebase to your needs
+Trellis Plus adds 1,000 credits per seat per month for $28 per seat on annual billing, or $35 month to month. On a five-seat team that is $1,680 a year stacked on the plan price. Credits reset on the billing date, and the FAQ is precise about which features spend them: Chat and Skills do, the AI Assist buttons do not. "AI included" survives contact with the price page only if your team asks small questions.
 
-Socipub is fully open source (MIT) and [self-hostable via Docker](/features). Your data stays on your infrastructure.
+The API sits higher than most buyers assume. "The Sprout API and Helpdesk integrations" appears under the Advanced card's "Everything in Professional, plus" list, which puts programmatic access at $399 per seat per month, $4,788 a year for a single seat. Socipub ships its API with Team at $49 a month, or $488 a year, roughly ten times less, and the free tier has no API at all.
 
-## What You Actually Get with Socipub
+Add-ons run on their own axis. Premium Analytics and Listening sell individually from Standard upward, Employee Advocacy from Standard, and Influencer Marketing plus NewsWhip need no Sprout plan whatsoever.
 
-### For Free ($0/mo):
-- Schedule to Twitter/X and LinkedIn
-- Calendar view with drag-and-drop
-- 5 scheduled posts per month
-- No time limit, no forced upgrades
+## Where the swap wins, and where it loses
 
-### For Pro ($19/mo):
-- Unlimited scheduled posts
-- AI-powered optimal time suggestions
-- AI Rewrite for platform-specific content
-- Full API access
-- Priority support
+Cost is the easy column. The harder one is capability, and on this site the repository is the source of truth rather than the marketing copy.
 
-### For Teams ($49/mo):
-- 3 user seats
-- All Pro features
-- Shared content calendar
-- Team collaboration
+Socipub connects X and LinkedIn, because those are the two OAuth providers in the code. Instagram, TikTok, YouTube, Pinterest, Threads and Bluesky are absent. Posting is text only: the LinkedIn call sends shareMediaCategory NONE, the X call sends a single tweet, and one queue row equals one post on every connected account, so there is no per-platform rewrite and no thread assembly. Length handling is blunt too, 280 weighted characters on X and 3,000 on LinkedIn, with no check before send.
 
-Compare this to Sprout Social's Standard plan at $249/mo for a single user — Socipub Pro delivers the core scheduling features at **92% less cost**.
+The queue route publishes ten rows per call, keeps no retry loop, and writes a failed row to failed with a null published timestamp. A single rejection stays permanent until someone edits the database by hand. There is no inbox, no review management, no listening, no approval chain, and no reporting beyond what the plan page lists.
 
-## Migration Guide: Moving from Sprout Social to Socipub
+That list explains the sensible split. Replying to Instagram DMs, running review queues for a client, or proving reach to a stakeholder all stay in Sprout. Queueing two posts a day to X and LinkedIn, on software you can read and re-deploy, does not need $7,000 a year. If self-hosting is the real goal, the [deployment walkthrough](/blog/self-host-socipub-docker) lists what the repo actually ships, and the [Postiz comparison](/blog/postiz-alternative-open-source) covers the other AGPL option at length.
 
-### Step 1: Export Your Sprout Social Data
-Sprout Social → Admin → Data Export. Download your scheduled posts, publishing history, and analytics as CSV.
+## Migrating inside the free month
 
-### Step 2: Create Your Socipub Account
-[Sign up for free](/sign-up) — no credit card, no commitment. Choose Pro if you need unlimited posts.
+Sprout's trial runs 30 days without a credit card, and the pricing FAQ says that when it ends you will be asked to pick a plan and enter payment details. No silent charge, no surprise invoice on day 31. That window is the migration plan.
 
-### Step 3: Connect Your Social Accounts
-Link Twitter/X and LinkedIn via OAuth. Each connection takes about 30 seconds and is fully revocable.
+1. Copy the four weeks you already have scheduled into a spreadsheet with platform, ISO timestamp and body. Cap it at a month; a year of hand-carried rows is how migrations die.
+2. Rebuild those rows in Socipub. Bulk import needs Team at $49, so a solo move is faster by hand in the calendar than by buying a plan you do not need yet.
+3. Connect X and LinkedIn through OAuth. Callbacks are /api/auth/twitter/callback and /api/auth/linkedin/callback against your APP_URL, and a trailing slash there breaks the PKCE state check silently.
+4. Trim text before you switch, not after. A LinkedIn post that runs past 280 weighted characters publishes to LinkedIn and dies on X in the same row.
+5. Self-hosting means MIT code, Next.js 16 with your own Supabase project and your own X and LinkedIn OAuth apps, 17 environment variables, and no Dockerfile in the repository. Budget half a day and tell your CTO there is no compose file to lean on.
 
-### Step 4: Set Up Your Queue
-Use the [Calendar View](/scheduling) to recreate your posting schedule. For bulk imports, use the API or start with your most important content.
+The free tier schedules 5 posts a month across 2 platforms, which is a trial rather than a workflow. Pro at $19 removes the post cap for one user, and Team at $49 adds five seats, bulk import and the API.
 
-### Step 5: Run in Parallel (Optional)
-Keep Sprout Social active for 1-2 weeks while you get comfortable with Socipub. Cancel once you're confident in the workflow.
+## The verdict
 
-### Step 6: Cancel Sprout Social
-Contact Sprout Social support or cancel through your account dashboard. With Socipub Pro at $19/mo, you'll save **$2,760/year** compared to Sprout Social Standard.
+Stay on Sprout if you schedule to more than two networks, answer customers in an inbox, or hand clients a report. The per-seat model is priced for that work.
 
-## Who Should Stick with Sprout Social?
+Move to an MIT-licensed scheduler if your queue is X and LinkedIn, your volume is steady, and the invoice is the constraint. Run both for the free month, migrate four weeks of rows, and cancel once the new queue has published on its own for a week.
 
-❌ **Large marketing teams** (10+ users) managing multiple brand accounts
-❌ **Agencies** needing competitive reporting and white-label reports
-❌ **Organizations** requiring custom workflow approvals and compliance auditing
-❌ **Teams** that need Instagram, TikTok, Facebook, and YouTube scheduling — Sprout Social is unmatched for multi-platform enterprise needs
-
-## Who Should Switch to Socipub?
-
-✅ **Indie hackers** building a personal brand on Twitter and LinkedIn
-✅ **Solo creators** tired of paying for features they don't use
-✅ **Small teams** (1-3 people) wanting transparent pricing
-✅ **Privacy-conscious users** who want self-hosting or EU data hosting
-✅ **Budget-savvy founders** who'd rather spend $19/mo than $249/mo
-
-## The Verdict
-
-Sprout Social is an excellent platform — for enterprises with enterprise budgets. If you're an indie hacker, solo creator, or small team, you're paying for a jet engine when you just need a reliable bicycle.
-
-Socipub gives you the scheduling features that matter: cross-platform posting, calendar management, AI-powered optimization, and full data control — at a price that makes sense for a growing business.
-
-[Try Socipub free](/sign-up) — or [compare the full feature set](/pricing). No credit card, no time limit, no enterprise complexity.
+[See the plan comparison](/pricing) or [start free](/sign-up) and schedule your first posts to X and LinkedIn today.
 
 <div class="prose-notice">
 <strong>Open source:</strong> socipub is MIT-licensed. <a href="https://github.com/joker1502/socipub">Star us on GitHub</a> and contribute to the roadmap.
 </div>
     `.trim(),
   },
+
   {
     slug: "typefully-alternative-open-source",
     title: "Typefully Alternative: Free Open Source Social Media Scheduler for Twitter & LinkedIn (2026)",
