@@ -157,12 +157,13 @@ Zoho's free plan is the opposite surprise. Nobody markets it as generous, yet it
 - **Tracking competitors more than posting.** Metricool free.
 - **Client approvals with a team.** Planable free, with the 50-post ceiling in mind, since unlimited users and workspaces are genuinely free.
 - **Longevity over features.** Self-host. No vendor can retire a plan you run yourself.
+- **A recycled library rather than a calendar.** That is a different product category; [MeetEdgar's two-tier structure](/blog/meetedgar-alternative-open-source) is the current benchmark, and its 20 included seats beat most team plans here.
 
 ## Where Socipub lands
 
 Our free plan is the tightest row in that table: 5 posts a month, 2 platforms, X and LinkedIn. I am not going to dress that up as generous. It exists so you can test the composer and the calendar without a card, not so you can run a posting operation on it.
 
-What changes the math is the license. Socipub is MIT-licensed, so [self-hosting with Docker](/blog/self-host-socipub-docker) removes the monthly meter entirely and keeps your data on your own server. If you would rather not run infrastructure, [Pro is a flat 19 dollars a month](/pricing) for unlimited posts on both platforms, roughly what four Buffer channels cost at 5 dollars each.
+What changes the math is the license. Socipub is MIT-licensed, so [self-hosting the code](/blog/self-host-socipub-docker) removes the monthly meter entirely and keeps your data on your own server. If you would rather not run infrastructure, [Pro is a flat 19 dollars a month](/pricing) for unlimited posts on both platforms, roughly what four Buffer channels cost at 5 dollars each.
 
 For the per-tool deep dives: [Buffer](/blog/buffer-free-plan-guide), [Hootsuite](/blog/hootsuite-free-plan-guide), [Later](/blog/later-free-plan-guide), [Planable](/blog/planable-free-plan-guide) and [Zoho Social](/blog/zoho-social-free-plan-guide). Open source replacements for [Metricool](/blog/metricool-alternative-open-source) and [Publer](/blog/publer-alternative-open-source) are covered separately.
 
@@ -1670,182 +1671,109 @@ X and LinkedIn only, paying for brand slots you will never fill: Socipub Pro at 
   },
   {
     slug: "meetedgar-alternative-open-source",
-    title: "MeetEdgar Alternative: Free Open Source Social Scheduler for Twitter & LinkedIn (2026)",
-    description: "MeetEdgar costs $29.99/mo for 5 social profiles and rigid content categories. Socipub is the free open source alternative with AI scheduling, self-hosting, and unlimited posting. Detailed comparison and migration guide included.",
-    date: "2026-08-02",
-    readTime: "6 min read",
-    tags: ["alternatives", "comparison", "meetedgar", "open-source"],
+    title: "MeetEdgar Alternative (2026): Two Plans, Ten Slots a Week",
+    description: "A $29.99 MeetEdgar plan drops to ten publishing slots a week. We pulled both tiers today and priced the account crossover against Socipub.",
+    date: "2026-12-01",
+    readTime: "7 min read",
+    tags: ["alternatives", "comparison", "meetedgar"],
     content: `
-MeetEdgar made a name for itself as the social media scheduler that treats content like inventory — categorize posts, set percentages, and let the evergreen queue keep your best content cycling indefinitely. It is a clever system that appeals to creators who want a "set it and forget it" publishing workflow.
+MeetEdgar isn't a one-plan tool any more. Eddie still costs $29.99/mo, EDGAR sits at $49.99, and the figure that decides whether the cheap tier fits your week is hidden in a feature row: ten weekly time slots. We pulled both tiers on both billing cycles this morning, then priced the crossover against Socipub line by line.
 
-But MeetEdgar's rigid category structure, limited platform support, and $29.99/mo price tag leave many creators wondering if there is a simpler, more affordable way. Socipub offers a radically different approach: open source, self-hostable, free to start, and built for Twitter and LinkedIn scheduling.
+## MeetEdgar sells two plans now, and every listicle still quotes one
 
-## MeetEdgar vs Socipub: Feature Comparison
+| | Eddie | EDGAR |
+|---|---|---|
+| Monthly | $29.99/mo | $49.99/mo |
+| Annual | $299/yr ($24.91/mo) | $499/yr ($41.58/mo) |
+| Social accounts | 5 | 25 |
+| Weekly automations | 10 | 1,000 |
+| Content categories | 4 | Unlimited |
+| Team members | 20 | 20 |
+| Social Inbox | — | Included |
+| Extra account (monthly) | $4.99/mo | $2.99/mo |
+| Extra account (annual) | $3.99/mo | $1.99/mo |
+| Inky AI credits / 30 days | 15 | 50 |
 
-| Feature | MeetEdgar ($29.99/mo) | Socipub Free | Socipub Pro ($19/mo) |
-|---------|:--------------------:|:----------:|:------------------:|
-| Social Profiles | 5 | 2 | Unlimited |
-| Users | 1 | 1 | 1 |
-| Scheduled Posts | Unlimited | 5/mo | Unlimited |
-| Content Categories | ✅ Core feature | ❌ | ❌ |
-| Evergreen Recycling | ✅ Built-in | ❌ | ❌ |
-| AI Scheduling | ❌ | ❌ | ✅ |
-| AI Rewrite | ❌ | ❌ | ✅ |
-| Calendar View | ❌ | ✅ | ✅ |
-| Twitter/X Support | ✅ | ✅ | ✅ |
-| LinkedIn Support | ✅ | ✅ | ✅ |
-| Thread Composer | ❌ | ❌ | ❌ |
-| Open Source | ❌ Proprietary | ✅ MIT | ✅ MIT |
-| Self-Hosting | ❌ Not available | ✅ Docker | ✅ Docker |
-| EU Data Hosting | ❌ | ✅ | ✅ |
-| API Access | ❌ | ✅ Full | ✅ Full |
+The 17% annual badge is real: 299 divided by 12 gives 24.92 against 29.99 monthly.
 
-> **Bottom line:** MeetEdgar wins for content categorization and evergreen recycling. Socipub wins for flexibility, AI features, open source freedom, and lower cost.
+Add-ons behave differently. An extra social account drops 20% on annual billing for Eddie and 33% for EDGAR, while the plans themselves drop 17%. The deeper discount on that page is attached to extra accounts, not to the subscription.
 
-## What MeetEdgar Does Well
+Real talk: the toggle at meetedgar.com/pricing defaults to Monthly, and the page title advertises the annual number ($24.91). Every figure above is labelled with the cycle we read it on. Mixing the two is how comparison posts end up 17% wrong in whichever direction the writer preferred.
 
-MeetEdgar's core innovation is treating social media content like a library with categories:
+## "Unlimited scheduled posts" counts your library, not your week
 
-- **Content categories** — Sort posts into categories like "Promotions," "Tips," "Personal Stories," and set the percentage split for each. MeetEdgar automatically pulls from categories to maintain your desired content mix.
-- **Evergreen recycling** — Once a post is added to a category, it recycles automatically on a schedule you define. Your best content keeps getting shared without manual resharing.
-- **Library-based queue** — Instead of scheduling individual posts, you fill your library and MeetEdgar drafts your queue automatically based on your category percentages.
-- **Browser extension** — Save content from anywhere on the web directly to your MeetEdgar library.
+Both tiers say unlimited scheduled posts. That is a storage claim. Publishing runs off weekly automations, which MeetEdgar defines as recurring time slots tied to content categories, and those are capped at 10 on Eddie.
 
-These features are genuinely useful for creators who want a hands-off approach to content distribution. The library model reduces daily decision fatigue — add content when inspiration strikes, and MeetEdgar handles the rest.
+Ten slots is 1.43 posts a day, roughly 43 a month. Anyone running the flood-the-library workflow that MeetEdgar's own blog teaches hits that wall quietly: the library grows, the queue keeps cycling, and the number of things that reach your audience each week never moves past ten.
 
-## Where MeetEdgar Falls Short
+Want two posts a day on X and LinkedIn? That's 14 slots, and Eddie cannot hold them. The upgrade costs 67% more, not the 10% you might guess from the tier names.
 
-### 1. Rigid Category System Creates Overhead
+Edgar's queue shows the next two weeks generated from your slots, and it runs last-in, first-out unless you shuffle categories. LIFO matters in practice: a fresh post jumps ahead of evergreen items that have been waiting, so bulk-loading fifty links reshuffles what publishes next.
 
-MeetEdgar's category system is powerful but comes with maintenance costs:
+Inky, the caption writer, is metered apart from the plan: 15 credits per 30 days on Eddie, 50 on EDGAR, one credit per generated answer, and credits expire on the 30-day boundary rather than accruing. Another 100 credits cost $2.50. Generating a caption for every post means 15 questions lasts under a day at two posts daily.
 
-- **Category management** — You need to maintain 4-6 categories with balanced content, which adds planning overhead
-- **Content tagging** — Every post must be categorized, even quick updates that don't fit neatly into a category
-- **Percentage balancing** — If one category runs dry, your content mix gets skewed until you refill it
-- **No ad-hoc posting** — MeetEdgar's library-first approach makes one-off, timely posts feel awkward
+## The tenth account is where Eddie stops being the cheaper plan
 
-For creators who prefer batch scheduling (write everything in one sitting, schedule for the week), MeetEdgar's category system adds unnecessary complexity. Socipub's straightforward queue — write, schedule, publish — is more intuitive for most workflows.
+| Accounts | Eddie (monthly) | EDGAR (monthly) | Eddie (annual) | EDGAR (annual) |
+|---|---|---|---|---|
+| 5 | $29.99 | $49.99 | $24.92 | $41.58 |
+| 7 | $39.97 | $49.99 | $32.90 | $41.58 |
+| 9 | $49.95 | $49.99 | $40.88 | $41.58 |
+| 10 | $54.94 | $49.99 | $44.87 | $41.58 |
+| 12 | $64.92 | $49.99 | $52.85 | $41.58 |
 
-### 2. Pricing vs Features
+Nine accounts puts the two plans four cents apart on monthly billing. At ten, Eddie costs $54.94 and EDGAR costs $49.99 while also handing you 1,000 slots, unlimited categories, the social inbox and 50 credits. The cheaper plan turns into the expensive one at exactly the point where most freelancers stop being freelancers.
 
-**MeetEdgar's single plan: $29.99/mo (billed monthly)**
+Annual billing shifts the tie by a few dollars but not the direction: Eddie holds at nine ($40.88 against $41.58) and loses at ten ($44.87 against $41.58).
 
-| What you get | Limitation |
-|-------------|-----------|
-| 5 social profiles | If you only need Twitter + LinkedIn, you're paying for 3 unused slots |
-| Unlimited posts | Good, but this is standard |
-| Content categories | Core differentiator — useful only if you need category management |
-| No AI features | No scheduling optimization, no content rewriting |
-| No calendar view | No visual drag-and-drop scheduling |
+If you are pricing this for a small agency, read the table backwards. Five clients on two platforms each is ten accounts, so EDGAR is the starting point, and Eddie exists for the single-brand freelancer.
 
-**Compare to Socipub Pro at $19/mo:**
+## What MeetEdgar still does that Socipub does not
 
-| What you get | Advantage |
-|-------------|-----------|
-| Unlimited social profiles | Pay for the 2 platforms you actually use |
-| Unlimited posts | Same as MeetEdgar |
-| AI Scheduling | Optimal posting times based on your engagement data |
-| AI Rewrite | Adapt content for Twitter vs LinkedIn automatically |
-| Calendar View | Visual drag-and-drop scheduling |
-| Open source + self-hosting | Full data control |
+Platforms first, because they end most conversations. MeetEdgar's features page names ten: Facebook, Instagram, LinkedIn, TikTok, Pinterest, X, Threads, Bluesky, YouTube Shorts and Google Business Profile. Its own FAQ lists nine and leaves YouTube Shorts out. Socipub connects two, X and LinkedIn. If Instagram or TikTok is on your calendar, everything below is academic — and if it is, [Buffer covers twelve networks on a per-channel bill](/blog/buffer-alternative-open-source) for less than Eddie.
 
-At $29.99/mo vs $19/mo, you're paying $131.88/year more for MeetEdgar's category system while missing out on AI features, calendar view, and data control.
+Per-platform variants are the second gap. MeetEdgar's composer adapts one post for different networks. Socipub stores a single content string per scheduled row and sends identical text to every connected account; that is an architectural limit in our schema, not a checkbox we forgot.
 
-### 3. No Self-Hosting or Open Source
+Library mechanics are the third. RSS auto-import (Edgar checks feeds nightly), content variations, category percentages, a bulk editor and spreadsheet bulk import all exist on MeetEdgar. Socipub has bulk import on Team ($49) and nothing else from that list.
 
-MeetEdgar is fully proprietary SaaS. Your content library, scheduled posts, and social tokens live on their US-based servers with no option to:
+Seats are the fourth. Twenty team members are included on both MeetEdgar plans. Socipub Pro is one user, and Team ($49) covers five.
 
-- Self-host for complete data sovereignty
-- Audit the source code for security or compliance
-- Customize features to your exact workflow
-- Guarantee GDPR compliance with EU hosting
+The trial runs 30 days against our 14. MeetEdgar's FAQ states plainly that the payment method is charged automatically once the trial ends, so a card is required up front; Socipub Pro starts without one. MeetEdgar also grants a permanent 10% discount to nonprofits, charities and military families, and a code (BF2026SAVE) is live today advertising 30% off twelve months. Promo codes expire, so budget from the list price.
 
-Socipub is fully **open source (MIT)** and [self-hostable via Docker](/features). Your data stays on your infrastructure — not a third-party's servers.
+## Cost per post, and why EDGAR makes that metric lie
 
-### 4. No Calendar View
+| Posts / month | Eddie | EDGAR | Socipub Pro (monthly) | Socipub Pro (annual) |
+|---|---|---|---|---|
+| 30 | $1.00 | $1.67 | $0.63 | $0.53 |
+| 43 | $0.70 | $1.16 | $0.44 | $0.37 |
+| 60 | $0.50 | $0.83 | $0.32 | $0.26 |
 
-Despite being a scheduling tool, MeetEdgar doesn't offer a visual calendar view. You interact with your queue through a list-based interface. For creators who think visually — seeing a month of content at a glance — this is a significant limitation.
+Socipub Pro is $19/mo, or $189.24 a year, which works out to $15.77 monthly equivalent and unlimited posts for a single user. The per-post figure keeps falling as volume rises, and the annual discount is 17%, the same as MeetEdgar's.
 
-Socipub's [Calendar View](/scheduling) provides drag-and-drop scheduling with color-coded posts across days and weeks, making it easy to spot gaps and balance your content mix.
+Eddie's $1.00 at 30 posts a month is an honest number because 30 fits under its 43-post ceiling; the ceiling is what makes it honest. EDGAR's $1.67 at the same volume is not, because you bought 25 accounts, unlimited categories and 1,000 slots, and per-post math charges you for all of it. Compare EDGAR to EDGAR at your own volume before comparing it to any competitor.
 
-## When to Keep MeetEdgar
+Socipub Free caps at 5 posts a month across 2 platforms. MeetEdgar has no free tier at all, only the 30-day trial. Post twice a week and Free covers you; post daily and Free handles about 8% of the job. [Seven other schedulers were tested on the same basis](/blog/free-social-media-scheduler-plans-compared) if a free tier is the actual requirement.
 
-✅ **You love content categories** — If the library/category/recycle model clicks with your brain, MeetEdgar's system is purpose-built
+## Moving off MeetEdgar: the four steps that decide whether it works
 
-✅ **You want truly hands-off scheduling** — Fill your library once and let MeetEdgar auto-populate your queue daily
+**Count accounts before anything else.** Tier choice is an account-count question, not a price question. Under nine accounts Eddie is right; ten or more and you are paying a premium for a smaller feature set. Export the list of connected profiles from MeetEdgar's settings first, including the ones you forgot about.
 
-✅ **You need Facebook and Instagram** — MeetEdgar supports Facebook pages and Instagram alongside Twitter and LinkedIn
+**Count the slots you actually fill.** Pull the last month of published posts out of Edgar's analytics and divide by four. That is your real weekly automation count. If it is ten or eleven, Eddie is at capacity and the next busy month breaks the schedule, not the budget.
 
-✅ **You prefer list-based workflow** — If calendar views don't add value for you, MeetEdgar's library interface works fine
+**Expect categories to disappear.** Edgar's library export gives you categorized posts in CSV; Socipub has no category concept, so flatten the file into a plain queue and rebuild the cadence by hand. The evergreen recycling that motivated the move does not come with the export.
 
-## When to Switch to Socipub
+**Check what breaks on our side before you cancel.** Socipub schedules one content string per row, so a post tuned for LinkedIn goes out verbatim on X. Long posts fail there: X counts links at 23 characters but charges double for CJK characters, and nothing in our publish path validates length before sending. The queue also processes ten rows per run and marks a row failed if any single account errors, with no retry, so a partial publish leaves you checking each network by hand. These are current limitations, documented from the code.
 
-✅ **Solo creators and indie hackers** — $19/mo (Pro) vs $29.99/mo, save $131.88/year
+The honest verdict: MeetEdgar is still the better evergreen engine for anyone posting to Instagram, TikTok or Threads, and its 20 included seats beat our five. Teams that only need X and LinkedIn and want the library model without the account math should look at [Postiz's channel ladder](/blog/postiz-alternative-open-source) instead, which includes API access on every tier. If your output is X and LinkedIn, above ten posts a week, one user, and you would rather own the code than rent the library, Socipub Pro at $19 does the posting for a third of Eddie's per-post cost.
 
-✅ **Batch schedulers** — If you prefer writing everything in one weekly session, Socipub's queue is more intuitive
-
-✅ **Twitter + LinkedIn focused creators** — Socipub was built for cross-platform Twitter and LinkedIn scheduling
-
-✅ **You want AI features** — AI Scheduling and AI Rewrite at $19/mo vs none at $29.99/mo
-
-✅ **Self-hosters and privacy-conscious users** — Full data control, open source transparency, and EU hosting
-
-## Migration Guide: Moving from MeetEdgar to Socipub
-
-### Step 1: Export Your MeetEdgar Content
-
-MeetEdgar → Library → Export. Download your content library and scheduled queue. MeetEdgar's export includes all your categorized posts in CSV format.
-
-### Step 2: Create Your Socipub Account
-
-[Sign up for free](/sign-up) — no credit card needed. The Free plan gives you 5 posts/month with no time limit, enough to evaluate the workflow. Upgrade to Pro ($19/mo) when you need unlimited posting.
-
-### Step 3: Connect Your Social Accounts
-
-Link Twitter/X and LinkedIn via OAuth. Each connection is secure, revocable, and takes under a minute.
-
-### Step 4: Adopt a Batch Scheduling Workflow
-
-Instead of maintaining category percentages, adopt the 30-minute weekly batch system:
-1. **Plan themes** — Monday through Sunday content themes (5 min)
-2. **Write in batches** — Create all weekly posts (15 min)
-3. **Schedule in Calendar View** — Drag and drop to optimal times (5 min)
-4. **Engage daily** — Redirect saved time to comments and conversations (5 min/day)
-
-### Step 5: Run Both in Parallel (Optional)
-
-Keep MeetEdgar active for 1-2 weeks while you get comfortable with Socipub. If you still rely on MeetEdgar for Facebook and Instagram, use both tools:
-- **MeetEdgar** → Facebook and Instagram scheduling
-- **Socipub** → Twitter and LinkedIn scheduling
-
-### Step 6: Cancel MeetEdgar
-
-Cancel through your MeetEdgar dashboard. At Socipub Pro's $19/mo, you'll save **$131.88/year** compared to MeetEdgar at $29.99/mo — plus you get AI features, a calendar view, and self-hosting.
-
-## Cost Comparison: MeetEdgar vs Socipub
-
-| Scenario | MeetEdgar | Socipub | Annual Savings |
-|----------|:--------:|:------:|:-------------:|
-| Solo creator, 2 platforms | $29.99/mo | $19/mo (Pro) | **$131.88/year** |
-| Solo creator, starting out | $29.99/mo | $0/mo (Free) | **$359.88/year** |
-| 2-person team, 2 platforms | $29.99/mo × 2 | $49/mo (Team) | **$169.88/year** |
-| Solo with AI features | $29.99/mo (no AI) | $19/mo (AI included) | **$131.88/year + AI** |
-
-## The Verdict
-
-MeetEdgar is a solid tool for creators who love the library-category-recycle model and want a hands-off scheduling experience. Its evergreen recycling and content categorization are genuinely differentiated.
-
-But for most indie hackers, solo creators, and small teams who primarily post to Twitter and LinkedIn, MeetEdgar's rigid category system adds unnecessary complexity to a simple workflow. You're paying more for fewer features, with no AI optimization, no calendar view, and no data control.
-
-Socipub delivers the social scheduling features that matter: cross-platform posting, calendar management, AI-powered optimization, and full data control — at a lower price, with the freedom of open source and self-hosting.
-
-[Try Socipub free](/sign-up) — connect Twitter and LinkedIn, schedule your first cross-platform post in under 2 minutes. No credit card, no content categories required.
+[Try Socipub free](/sign-up) — five posts a month, two platforms, no card. If the volume check says you need more than that, [compare the self-hosted path](/blog/self-host-socipub-docker) before paying anyone, including us.
 
 <div class="prose-notice">
 <strong>Open source:</strong> socipub is MIT-licensed. <a href="https://github.com/joker1502/socipub">Star us on GitHub</a> and contribute to the roadmap.
 </div>
     `.trim(),
   },
+
   {
     slug: "publer-alternative-open-source",
     title: "Publer Alternative (2026): Per-Account Pricing, Real Cost",
