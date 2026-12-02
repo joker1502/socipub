@@ -119,7 +119,7 @@ I opened eight official pricing pages on November 13, 2026 and copied the limits
 
 **SocialPilot.** Two tiers, a 14-day trial banner across the top, no free entry point. One quirk worth knowing if you check it yourself: loading the pricing page from our server returned rupee pricing, so the numbers you see depend on where your IP resolves.
 
-All three still rank for "[tool] free plan" and a lot of 2026 comparison articles still describe tiers that no longer exist. Check the vendor's own page before you trust a list, including this one. I re-verify monthly. Sprout Social is missing from this comparison for a plainer reason: there has never been a free tier to test, and its entry plan sits at a different scale, which the [Sprout Social cost breakdown](/blog/sprout-social-alternative-open-source) prices out per seat.
+All three still rank for "[tool] free plan" and a lot of 2026 comparison articles still describe tiers that no longer exist. Check the vendor's own page before you trust a list, including this one. I re-verify monthly. Agorapulse is the freshest example — what it calls a free plan today is an AI composer that refuses a blank draft, and the [Agorapulse breakdown](/blog/agorapulse-alternative-open-source) lists what that plan can and cannot publish. Sprout Social is missing from this comparison for a plainer reason: there has never been a free tier to test, and its entry plan sits at a different scale, which the [Sprout Social cost breakdown](/blog/sprout-social-alternative-open-source) prices out per seat.
 
 ## The five survivors, and how each one meters "free"
 
@@ -1421,176 +1421,85 @@ Try the [free plan](/sign-up) first, or read how the [open source model compares
   },
   {
     slug: "agorapulse-alternative-open-source",
-    title: "Agorapulse Alternative: Free Open Source Social Scheduler for Twitter & LinkedIn (2026)",
-    description: "Agorapulse starts at $49/mo with per-profile limits. Socipub is the open source alternative with AI scheduling, self-hosting, and unlimited accounts.",
-    date: "2026-07-31",
-    readTime: "6 min read",
-    tags: ["alternatives", "comparison", "agorapulse", "open-source"],
+    title: "Agorapulse Alternative (2026): Why Seats Now Decide the Bill",
+    description: "Agorapulse bills per user now, with 10 profiles on every tier, and its free plan is gone. Real costs for 1-3 seats, plus what still beats it.",
+    date: "2026-12-02",
+    readTime: "7 min read",
+    tags: ["alternatives", "comparison", "agorapulse"],
     content: `
-Agorapulse has earned a strong reputation as a social media management platform built for agencies and teams. Its unified inbox, robust reporting, and team collaboration features are genuinely useful — if you're managing multiple brands with a team of people.
+Agorapulse changed what it charges for, and most comparison pages have not caught up. On 2 December 2026 the pricing page bills **per user**, and all three self-serve tiers now include the same ten social profiles. That flips the usual question. Instead of asking how many accounts you need to connect, you have to ask how many people need a login.
 
-But if you're an indie hacker, solo creator, or small team focused primarily on Twitter and LinkedIn scheduling, Agorapulse's per-profile pricing and $49/mo starting cost are hard to justify. Socipub offers a radically different approach: open source, self-hostable, and free to start.
+I pulled the pricing page, read the help-centre articles behind it, and ran the seat math for one, two and three people.
 
-## Agorapulse vs Socipub: Feature Comparison
+## Every self-serve tier now includes the same ten profiles
 
-| Feature | Agorapulse Standard ($49/mo) | Agorapulse Professional ($79/mo) | Socipub Free | Socipub Pro ($19/mo) |
-|---------|:---------------------------:|:-------------------------------:|:----------:|:------------------:|
-| Social Profiles | 5 | 10 | 2 | Unlimited |
-| Users | 1 | 1 | 1 | 1 |
-| Scheduled Posts | Unlimited | Unlimited | 5/mo | Unlimited |
-| Unified Inbox | ✅ | ✅ | ❌ | ❌ |
-| Calendar View | ✅ | ✅ | ✅ | ✅ |
-| AI Scheduling | ❌ | ❌ | ❌ | ✅ |
-| AI Rewrite | ❌ | ❌ | ❌ | ✅ |
-| Publishing Queue | ✅ | ✅ | ✅ | ✅ |
-| Open Source | ❌ Proprietary | ❌ Proprietary | ✅ MIT | ✅ MIT |
-| Self-Hosting | ❌ Not available | ❌ Not available | ✅ Docker | ✅ Docker |
-| EU Data Hosting | ❌ | ❌ | ✅ | ✅ |
-| API Access | ❌ | ✅ Read-only | ✅ Full | ✅ Full |
-| LinkedIn Support | ✅ | ✅ | ✅ | ✅ |
-| Twitter/X Support | ✅ | ✅ | ✅ | ✅ |
-| Instagram Support | ✅ | ✅ | ❌ | ❌ |
-| Facebook Support | ✅ | ✅ | ❌ | ❌ |
+Reviews written earlier in 2026 still quote $49 for Standard with five profiles. The page today reads differently:
 
-> **Bottom line:** Agorapulse is a polished agency-grade platform with an excellent unified inbox. But for creators who primarily need Twitter and LinkedIn scheduling, Socipub delivers the core features at a fraction of the cost, with open source freedom and self-hosting.
+| Plan | Annual, per user/month | Monthly, per user/month | Social profiles |
+|------|:----------------------:|:-----------------------:|:---------------:|
+| Standard | $79 | $99 | 10 |
+| Professional | $119 | $149 | 10 |
+| Advanced | $149 | $199 | 10 |
+| Custom | quoted | quoted | unlimited |
 
-## What Agorapulse Does Well
+Ten profiles on Standard. Ten on Professional. Ten on Advanced. If you go past ten, the page prints the add-on price as "$10$15/month each" — the annual and monthly rates jammed together with no separator, which is the kind of detail that makes you want to screenshot the page before quoting it to a client.
 
-Agorapulse's core strengths revolve around team collaboration and multi-platform management:
+So what does $40 per user separate Standard from Professional? Collaboration, not capacity: first comments and X threads, calendar notes, an Instagram grid preview, internal comments, approval workflows, Canva inside the composer, and live chat support.
 
-- **Unified Social Inbox** — Agorapulse's inbox aggregates comments, messages, and mentions from all connected platforms into one dashboard. This is genuinely valuable for teams managing high-volume engagement across multiple brands.
+Advanced adds another $30 per user for Zapier, shared calendars, competitor benchmarking, the Profile Connector (clients connect their own profiles), labels with automated moderation rules, ad and ROI reports. Support response time tightens from under six hours to under one hour.
 
-- **Team Collaboration** — Assign messages to team members, set approval workflows, and track response times. Agorapulse's team features are designed for agencies managing client accounts.
+Two features stay locked behind Custom no matter how many seats you buy: **the reports open API** (the page lists it as Custom-only, after being read-only on Professional a year ago) and SSO with custom roles.
 
-- **Reporting and Analytics** — Customizable reports with engagement metrics, audience growth, and competitor benchmarking. The PDF export feature is popular for client reporting.
+And X is no longer in the price at all. The pricing page shows eleven network logos, but its own profile-limit footnote lists nine networks that count toward the limit — Facebook, Instagram, LinkedIn (company pages and personal profiles), TikTok, YouTube, Threads, Pinterest, Bluesky, Google Business — and X is not among them. Reddit is not either. Down in the add-on section there are two X products, X Lite ("schedule and publish posts, including threads") and X Plus (adds comment and DM moderation plus analytics), both priced as "contact us". I could not find a public number for either, so treat any blog quoting a fixed X add-on price as unverified.
 
-- **Competitor Reports** — Track competitor performance metrics alongside your own. This is a standout feature for agencies that need to demonstrate ROI to clients.
+## The free plan is gone, and what replaced it does not schedule for you
 
-- **Multi-Platform Support** — Twitter/X, LinkedIn, Facebook, Instagram, YouTube, and Google Business Profile all in one platform.
+Two sentences sit on the same site and contradict each other. The pricing page banner says "Free For 30 Days, No Credit Card Required", and FAQ item one promises you can "keep using the free plan for as long as you need". Neither describes a free scheduler.
 
-These features shine for agencies managing 5+ client accounts with dedicated community management. The unified inbox alone can save hours per day for teams that need to respond to messages across platforms.
+The help centre documents exactly one free plan: Archie. Its limits, read straight off the article: up to 50 social profiles but only Facebook, Instagram, LinkedIn, YouTube, TikTok and Threads; 10 credits per month; the publishing calendar and drafts. Then the exclusions, which matter more:
 
-## Where Agorapulse Falls Short
+- **New posts and drafts can only be created using Archie.** There is no blank composer.
+- No Inbox, no Analytics, no Listening, no Advocacy, no Content Library.
+- No labels, shared calendars, PulseLink in bio, or approval workflows.
+- **Add-ons cannot be purchased.** Google Business, Pinterest and Bluesky profiles cannot be connected. Ad accounts cannot be connected.
 
-### 1. Per-Profile Pricing Gets Expensive
+Publishing for free is possible. Publishing without an AI rewriting your source material first is not.
 
-Agorapulse charges by social profile, not by user. This means every platform you add increases your monthly bill:
+The trial is friendlier than most. Thirty days total, delivered as two fifteen-day halves — you start on the full Advanced plan and can extend once — with no card at the door. One trap is written in plain text in the trial article: you begin with one seat and can invite the whole team for free during the trial, but "each active or invited user will count as one paid seat" the moment you subscribe. Invite four colleagues to poke around for a month and your first invoice covers five seats. Remove the invitations before you pick a plan. I put that pattern next to eight other vendors in [the free-plan comparison](/blog/free-social-media-scheduler-plans-compared), and Agorapulse is the only one where the free tier cannot publish anything you wrote.
 
-| Plan | Price | Social Profiles | Cost Per Profile |
-|------|:----:|:--------------:|:---------------:|
-| Standard | $49/mo | 5 | ~$9.80/profile |
-| Professional | $79/mo | 10 | ~$7.90/profile |
-| Advanced | $119/mo | 20 | ~$5.95/profile |
-| Premium | $149/mo | 35 | ~$4.25/profile |
+## What the seat math looks like at three sizes
 
-If you only need Twitter and LinkedIn — which is the most common combination for indie hackers and B2B creators — you're paying for three unused profile slots on the Standard plan. Socipub Pro ($19/mo) gives you unlimited profiles for the platforms you actually use.
+Annual billing, Standard plan, profiles included at no extra charge:
 
-### 2. No Self-Hosting or Open Source
+| Who | Agorapulse Standard | Socipub Pro / Team |
+|-----|:-------------------:|:------------------:|
+| One person posting to X + LinkedIn | $948/year | $190/year (Pro, annual) |
+| Two people | $1,896/year | $490/year (Team, 5 seats) |
+| Three people | $2,844/year | $490/year |
 
-Agorapulse is fully proprietary SaaS. Your social tokens, scheduled posts, and analytics live on Agorapulse's US-based servers with no option to:
+That is roughly five times the cost at one seat and nearly six at three. Swap in Professional for the approval workflow and two seats cost $2,856 a year. Advanced at three seats is $5,364.
 
-- Self-host on your own infrastructure for complete data control
-- Audit the source code for security or compliance
-- Customize features to your exact workflow
-- Guarantee data sovereignty for GDPR compliance
+None of that makes Agorapulse overpriced — it makes it priced for a different job. Be clear about which job you have:
 
-Socipub is fully **open source (MIT)** and self-hostable via Docker. Your data stays on your infrastructure — not a third-party's servers.
+**Keep Agorapulse if** someone answers comments and DMs daily, a client signs off on drafts, you need competitor benchmarking you can hand to a client, or you post to Instagram, Facebook, YouTube, TikTok, Pinterest or Google Business. Socipub connects X and LinkedIn only, sends plain text, and has no inbox, no analytics dashboard and no approval step. If your team is big enough that per-seat pricing stops being a few hundred dollars, [Sprout Social's ladder](/blog/sprout-social-alternative-open-source) is the other quote worth pulling before you pick.
 
-### 3. AI Features Locked Behind Pro Tier
+**Switch if** your actual workflow is writing posts on a laptop and scheduling them to X and LinkedIn, and the inbox you are paying for is one you open twice a week. That is the case where a per-seat bill quietly charges you for features you never touch.
 
-Agorapulse's AI features (publishing suggestions, optimal timing) are only available on the Professional plan ($79/mo) and above. The Standard plan ($49/mo) includes no AI capabilities.
+Two honest caveats on our side. The API sits on Team at $49/month, not on the free plan. And self-hosting means running the MIT code yourself — Next.js 16, your own Supabase project, and your own X and LinkedIn developer apps. There is no one-line install, whatever the [older posts on this site](/blog/self-host-socipub-docker) used to say.
 
-Socipub Pro ($19/mo) includes both **AI Scheduling** (optimal posting times based on your engagement data) and **AI Rewrite** (automatically adapt content for Twitter vs LinkedIn tone).
+## The short version
 
-### 4. Overkill for Simple Scheduling
+Agorapulse's bill is now a headcount times a tier, with ten profiles flat on every self-serve plan, X sold separately, and the free tier reduced to an AI writing tool. If you are one person scheduling to two networks, the arithmetic is not close — $948 a year against $190. If you are a team that lives in a shared inbox and reports to clients, the price is doing real work and the profile count is the least interesting number on the page.
 
-Agorapulse is designed for teams managing multiple brands with active community engagement. If your workflow is primarily scheduling posts to Twitter and LinkedIn, you're paying for:
-
-- Unified inbox features (you manage comments natively on each platform)
-- Multi-step approval workflows (you're the only decision maker)
-- Competitor reports (useful for agencies, irrelevant for solo creators)
-- 3+ unused social profile slots
-
-Socipub strips away the enterprise complexity and delivers focused scheduling for the platforms creators actually use.
-
-## When to Keep Agorapulse
-
-✅ **Agencies managing 5+ client accounts** — Agorapulse's unified inbox and client reporting are purpose-built for agency workflows
-
-✅ **Teams with community managers** — If you have dedicated staff responding to messages and comments across platforms, the unified inbox saves hours daily
-
-✅ **Multi-platform presence beyond Twitter/LinkedIn** — Agorapulse supports Instagram, Facebook, YouTube, and Google Business Profile
-
-✅ **You need competitor benchmarking** — Agorapulse's competitor reports are genuinely useful for agencies demonstrating ROI
-
-## When to Switch to Socipub
-
-✅ **Solo creators and indie hackers** — Paying $49/mo for social scheduling when Socipub Pro covers your needs at $19/mo
-
-✅ **Small teams (1-3 people)** — Socipub Team at $49/mo vs Agorapulse Standard at $49/mo with unlimited profiles vs 5 profiles
-
-✅ **Twitter + LinkedIn focused creators** — Socipub was purpose-built for cross-platform Twitter and LinkedIn scheduling
-
-✅ **Self-hosters and privacy-conscious users** — Full data control, open source transparency, and EU hosting options
-
-✅ **Budget-minded founders** — The Free plan has no time limit, and Pro saves you $360/year vs Agorapulse Standard
-
-## Migration Guide: Moving from Agorapulse to Socipub
-
-### Step 1: Export Your Agorapulse Data
-
-Agorapulse → Settings → Export Data. Download your scheduled posts, content calendar, and publishing history. Agorapulse exports include post content and scheduled dates in CSV format.
-
-### Step 2: Create Your Socipub Account
-
-Sign up for free — no credit card needed. The Free plan gives you 5 posts/month with no time limit, enough to evaluate the workflow. Upgrade to Pro ($19/mo) when you need unlimited posting.
-
-### Step 3: Connect Your Social Accounts
-
-Link Twitter/X and LinkedIn via OAuth. Each connection is secure, revocable, and takes under a minute. Agorapulse uses the same OAuth flow, so this will feel familiar.
-
-### Step 4: Rebuild Your Content Queue
-
-Use the Calendar View to schedule your posts. The drag-and-drop calendar makes it easy to plan a month of content. Socipub's AI Scheduling highlights optimal posting times — a feature Agorapulse locks behind its $79/mo Professional plan.
-
-### Step 5: Set Up a Batch Scheduling Routine
-
-One advantage of switching to a focused tool: adopt the 30-minute weekly batch scheduling workflow. Plan themes for the week, write posts in one sitting, and schedule everything in the Calendar View.
-
-### Step 6: Run Both in Parallel (Optional)
-
-Keep Agorapulse active for 1-2 weeks while you get comfortable with Socipub. If you still need Agorapulse for Instagram or Facebook scheduling, use both tools:
-- **Agorapulse** → Instagram/Facebook scheduling and unified inbox
-- **Socipub** → Twitter and LinkedIn social scheduling
-
-### Step 7: Cancel Agorapulse
-
-Cancel through your account dashboard. At Socipub Pro's $19/mo, you'll save **$360/year** compared to Agorapulse Standard. For a 2-person team, that's even more significant.
-
-## Cost Comparison: Agorapulse vs Socipub
-
-| Scenario | Agorapulse | Socipub | Annual Savings |
-|----------|:---------:|:------:|:-------------:|
-| Solo creator, 2 platforms | $49/mo (Standard) | $19/mo (Pro) | **$360/year** |
-| Solo creator, starting out | $49/mo (Standard) | $0/mo (Free) | **$588/year** |
-| 2-person team, social only | $49/mo (5 profiles) | $49/mo (Team, 3 seats) | Same cost, unlimited profiles |
-| 2-person team, basic AI | $79/mo (Professional) | $49/mo (Team) | **$360/year** |
-
-## The Verdict
-
-Agorapulse is an excellent agency-grade social media management platform. Its unified inbox, team collaboration, and competitor reporting are genuinely valuable for agencies managing multiple client brands.
-
-But if your primary need is **social media scheduling to Twitter and LinkedIn** — which is the daily reality for most indie hackers, solo creators, and small teams — Agorapulse's per-profile pricing and enterprise feature set are hard to justify. You're paying for a unified inbox and team workflows you don't use.
-
-Socipub delivers the social scheduling features that matter: cross-platform posting, calendar management, AI-powered optimization, and full data control — at a fraction of the cost, with the freedom of open source and self-hosting.
-
-[Try Socipub free](/sign-up) — connect Twitter and LinkedIn, schedule your first cross-platform post in under 2 minutes. No credit card, no unified inbox required.
+[Start free on Socipub](/sign-up) — five posts a month, two platforms, no card. Pro removes the limits for $19 a month when you are ready.
 
 <div class="prose-notice">
 <strong>Open source:</strong> socipub is MIT-licensed. <a href="https://github.com/joker1502/socipub">Star us on GitHub</a> and contribute to the roadmap.
 </div>
+    
     `.trim(),
   },
+
   {
     slug: "metricool-alternative-open-source",
     title: "Metricool Alternative: Free, Open Source, No 20-Post Cap",
