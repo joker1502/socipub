@@ -380,7 +380,7 @@ Row three is what I use for anything long. Two rows, same idea, different length
 3. If the copy is Chinese, divide the character count in half and compare that to 280. Two hundred characters is already over budget.
 4. Schedule the long version as its own row, then read the result per network after publishing. Row-level status hides which side actually went out, and that is the one number you need when a post looks missing.
 
-Socipub publishes to X and LinkedIn from one MIT-licensed codebase, and the queue behaviour above is what the code does today, partial publishes included. The [batch scheduling walkthrough](/blog/batch-schedule-weekly-content-twitter-linkedin) covers filling a week in one sitting; the [self-hosting notes](/blog/self-host-socipub-docker) cover what the repo does and does not ship if you would rather run the queue yourself. If you are still choosing between paid schedulers, the [Buffer teardown](/blog/buffer-alternative-open-source) prices the per-channel model and the [plans comparison](/blog/free-social-media-scheduler-plans-compared) lines up every free tier we could verify. Ready to test it on your own two accounts? The [free plan](/pricing) covers five posts a month with no card, and [signing up](/sign-up) takes about a minute.`.trim(),
+Socipub publishes to X and LinkedIn from one MIT-licensed codebase, and the queue behaviour above is what the code does today, partial publishes included. The [batch scheduling walkthrough](/blog/batch-schedule-weekly-content-twitter-linkedin) covers filling a week in one sitting; the [self-hosting notes](/blog/self-host-socipub-docker) cover what the repo does and does not ship if you would rather run the queue yourself. If you are still choosing between paid schedulers, the [Buffer teardown](/blog/buffer-alternative-open-source) prices the per-channel model and the [plans comparison](/blog/free-social-media-scheduler-plans-compared) lines up every free tier we could verify, and the [Typefully teardown](/blog/typefully-alternative-open-source) covers the tool most thread writers end up comparing against. Ready to test it on your own two accounts? The [free plan](/pricing) covers five posts a month with no card, and [signing up](/sign-up) takes about a minute.`.trim(),
   },
   {
     slug: "hootsuite-free-alternative",
@@ -658,157 +658,82 @@ Move to an MIT-licensed scheduler if your queue is X and LinkedIn, your volume i
 
   {
     slug: "typefully-alternative-open-source",
-    title: "Typefully Alternative: Free Open Source Social Media Scheduler for Twitter & LinkedIn (2026)",
-    description: "Typefully is great for Twitter threads but lacks LinkedIn support, self-hosting, and multi-platform scheduling. Socipub is the open source alternative covering both Twitter and LinkedIn with transparent pricing. Full comparison and migration guide.",
-    date: "2026-07-15",
-    readTime: "6 min read",
-    tags: ["alternatives", "comparison", "typefully", "open-source"],
+    title: "Typefully Alternative (2026): Not Twitter-Only Anymore",
+    description: "Typefully now publishes to six networks, not just X. Free gives 10 posts a month with API access, Creator is annual-only. What each one costs.",
+    date: "2026-12-03",
+    readTime: "8 min read",
+    tags: ["typefully", "alternatives", "comparison"],
     content: `
-Typefully has become a popular tool for Twitter/X power users who need thread composition, scheduling, and analytics. Its clean writing experience and thread previews make it a favorite among creators who live on Twitter.
+Typefully used to be the tool you ruled out instantly if you also posted to LinkedIn. That rule is stale. The plan-comparison table on its pricing page, read today, lists six publishing targets on every tier: X, Bluesky, LinkedIn, Threads, Mastodon and Substack. The free tier now ships an API, an MCP server and AI agent skills.
 
-But if your content strategy includes LinkedIn — or you want self-hosting, open source transparency, and lower costs — Typefully's limitations become apparent quickly. Socipub offers a complementary and in many ways superior approach: multi-platform scheduling (Twitter + LinkedIn), open source code, self-hosting, and pricing that doesn't punish growth.
+So the real comparison has moved. It is no longer "one network against two". It sits in two less comfortable places — how many posts a month each free tier actually hands you, and whether your publishing history lives in a database you can point somewhere else.
 
-## Typefully vs Socipub: Feature Comparison
+## Typefully stopped being an X-only tool
 
-| Feature | Typefully (Free) | Typefully (Pro) | Socipub Free | Socipub Pro |
-|---------|:--------------:|:--------------:|:----------:|:----------:|
-| Monthly Price | $0 | $20/mo | $0 | $19/mo |
-| Twitter/X Scheduling | ✅ | ✅ | ✅ | ✅ |
-| LinkedIn Scheduling | ❌ | ❌ | ✅ | ✅ |
-| Thread Composer | ✅ Premium | ✅ | ❌ | ❌ |
-| Tweet Analytics | ✅ Basic | ✅ Advanced | ❌ | ✅ Basic |
-| Scheduled Posts | 10/mo | Unlimited | 5/mo | Unlimited |
-| Open Source | ❌ | ❌ | ✅ MIT | ✅ MIT |
-| Self-Hosting | ❌ | ❌ | ✅ Docker | ✅ Docker |
-| AI Scheduling | ❌ | ❌ | ❌ | ✅ |
-| AI Rewrite | ❌ | ❌ | ❌ | ✅ |
-| EU Data Hosting | ❌ | ❌ | ✅ | ✅ |
-| API Access | ❌ | ✅ Limited | ✅ Full | ✅ Full |
+Six networks on all three plans, confirmed from the page's own comparison table on 3 December 2026. Per-network extras sit underneath: First Comment and PDF Carousels for LinkedIn, Polls and X Communities for X, Long Form Posts and Auto-numbering in the editor.
 
-> **Bottom line:** Typefully wins for Twitter thread drafting. Socipub wins for multi-platform scheduling, open source flexibility, and value.
+That kills the oldest reason to switch away, and it kills the oldest reason earlier versions of this page gave for switching. A "Typefully is Twitter-only" line is now wrong by four networks.
 
-## What Typefully Does Well
+What did not change is the composing model. A social set is one identity stretched across all six networks, and threads are native — you write a numbered sequence, it publishes as a sequence. That is the part of the product people actually stay for.
 
-Typefully's core strength is the **Twitter thread writing experience**:
+## Free means 10 posts a month, API included
 
-- **Distraction-free editor** — Write long threads with a clean, focused interface
-- **Real-time thread preview** — See exactly how your thread will look before publishing
-- **Smart scheduling** — Schedule tweets and threads for optimal times
-- **Analytics** — Track impressions, engagement, and follower growth per tweet
-- **Collaboration** — Team workspaces for managing multiple accounts
+The Free card reads: publish on six networks, advanced scheduling, agents, API and MCP, limited media uploads, 1 social set, 1 user, 10 posts a month.
 
-These features are genuinely useful for anyone who writes Twitter threads regularly. The thread composer is best-in-class — no other tool makes composing 10-tweet threads as smooth.
+Two of those lines were upgrade bait a year ago. API and agent access used to be the thing you paid for. A free account can now hand scheduling to Claude or ChatGPT through MCP and still pay nothing. Between July and October 2026 the same card slid from 15 posts to 10 — the quota tightened quietly while the feature list grew.
 
-## Where Typefully Falls Short
+Ten posts is one post every three days. Send each one to X and LinkedIn and you get 20 pieces of throughput a month, which is exactly the 60-post target below cut to a third.
 
-### 1. No LinkedIn Support
+## Creator has no monthly price
 
-Typefully is **Twitter-only**. If you also post to LinkedIn — which the vast majority of B2B creators and indie hackers do — you need a second tool. This means:
+The middle tier is annual only. The card says it in four words — "Annual billing only" — so there is no monthly escape hatch: prepay twelve months for one social set, or stay at 10 posts.
 
-- Managing two separate scheduling dashboards
-- Writing content twice (or copying between tools)
-- No unified analytics across platforms
-- Double the cost if both tools are paid
+The dollar figures are painted in by JavaScript after load. Curl returns the tier names, limits and platform list with every price blank; the numbers only exist once a browser renders the page. The two below come from three independent price trackers that read that same page between October and November 2026: Creator $99 a year, Business $18 per social set per month billed yearly, or $20 if you flip the toggle to monthly.
 
-Socipub handles **Twitter/X and LinkedIn in one place** — write once, schedule to both platforms simultaneously.
+Three consequences worth pricing carefully. Creator caps you at one social set, so a second brand is a Business purchase and Business meters per set — five brands, five times the bill. Business lifts the quota to 1,500 posts and users to unlimited. And the per-set monthly tier that reviews from 2025 still quote no longer exists.
 
-### 2. No Self-Hosting or Open Source
+## What the two tools differ on
 
-Typefully is proprietary SaaS. Your tweets, drafts, and analytics data live on Typefully's servers. There's no way to:
+| | Typefully Free | Typefully Creator | Socipub Free | Socipub Pro | Socipub Team |
+|---|---|---|---|---|---|
+| Price | $0 | $99/year, annual only | $0 | $19/mo, $190/yr | $49/mo, $490/yr |
+| Posts per month | 10 | 1,000 | 5 | Unlimited | Unlimited |
+| Networks | 6 | 6 | X, LinkedIn | X, LinkedIn | X, LinkedIn |
+| Accounts | 1 social set | 1 social set | 2 platforms | Unlimited | Unlimited |
+| Seats | 1 | 1 | 1 | 1 | 5 |
+| Threads | Native | Native | No | No | No |
+| Media attachments | Limited | Yes | No | No | No |
+| API | Yes | Yes | No | No | Yes |
+| Self-host the code | No | No | MIT | MIT | MIT |
 
-- Host your own instance for data control
-- Audit the source code for security or compliance
-- Customize features to your workflow
-- Export and migrate easily (data portability is limited)
+## Where Socipub is behind
 
-Socipub is fully open source (MIT) and [self-hostable via Docker](/features). Your data stays on your infrastructure.
+Threads, images, and one variant per network. None of it exists in the code I pulled today. Our X path is a single \`POST /2/tweets\` call, our LinkedIn path posts with \`shareMediaCategory: "NONE"\`, and the queue stores one content string per row — there is no per-platform rewrite field, so one post means one wording everywhere. If threads are your format, Typefully wins and no workaround changes that.
 
-### 3. Pricing Adds Up
+Two operational facts belong in the same paragraph. The publish route pulls 10 rows per call and only selects rows still marked scheduled, so a send that fails on one account is written back as failed and never retried — somebody has to flip the row back by hand. Self-hosting means running the Next.js app against your own Supabase project with your own X and LinkedIn OAuth apps; the repo has no Dockerfile and no \`.env.example\`, so the 17 environment variables have to be read out of source.
 
-| Plan | Typefully | Socipub |
-|------|:---------:|:-------:|
-| Free | 10 tweets/mo, basic scheduling | 5 posts/mo, unlimited duration |
-| Pro | $20/mo — advanced analytics, unlimited scheduling | $19/mo — unlimited posts, AI scheduling |
-| Team | $40/mo — 3 seats, collaboration | $49/mo — 3 seats, all Pro features |
+## The 60-post month, priced
 
-The pricing is similar at the Pro level, but Typefully only covers Twitter. Add a LinkedIn tool (like Buffer at $6/mo/channel) and you're paying $26+/mo for the same coverage Socipub gives you at $19/mo.
+Sixty posts is two a day. Typefully Free covers 10 of them, 17%, and the API keeps running on the other 50 — the odd bit is that the free tier gates throughput, not capability. Creator covers all 60 for one annual commit, and up to 1,000 posts if you scale.
 
-## When Typefully Is Still the Right Choice
+Socipub Free covers 5 posts a month. That is 8% of the same target and the tightest free tier we list anywhere on this site. Pro is $19 monthly or $190 yearly for unlimited posting on X and LinkedIn — $0.26 per post at sixty a month, $0.32 if you pay monthly.
 
-Typefully remains the better option if:
+Per-post price is not where this decision lives. At 60 posts a month, Typefully Creator costs less than half of Socipub Pro. The difference buys ownership: MIT code you can fork, no monthly ceiling, a database you can point at your own Supabase project — in exchange for two networks, no threads and no images.
 
-✅ **Twitter is your only platform** — If you don't post to LinkedIn, Typefully's thread tools are unmatched
-✅ **You write long threads regularly** — The thread composer is genuinely best-in-class
-✅ **You need deep Twitter analytics** — Typefully's analytics are more granular than Socipub's
-✅ **You're a Twitter-first creator** — Your brand lives on Twitter and Twitter only
+## Picking one in sixty seconds
 
-## When to Switch to Socipub
+Ten posts a month, six networks, threads, and API access on day one: stay on Typefully Free. It is a real free tier, not a countdown.
 
-✅ **You post to both Twitter and LinkedIn** — Unified scheduling in one tool
-✅ **You want open source transparency** — Audit, contribute, customize
-✅ **You need self-hosting** — Full data control and compliance
-✅ **You want AI-powered scheduling** — Optimal posting times based on your audience
-✅ **You're cost-conscious** — One tool for two platforms at $19/mo
+Sixty or more posts a month to X and LinkedIn, and you would rather run the deployment than rent the seat: Socipub Pro, or Team when a second person needs in.
 
-## Migration Guide: Moving from Typefully to Socipub
+An agency adding a second brand on Typefully should price Business per set before committing — the second brand is where the bill multiplies, not the tenth post.
 
-### Step 1: Export Your Typefully Data
-Typefully → Settings → Export Data. Download your drafts, scheduled tweets, and analytics as CSV.
+Coming off a different tool and keeping a queue alive? The [TweetDeck guide](/blog/tweetdeck-alternative-open-source) covers the X Pro paywall shift, and the [free plan comparison](/blog/free-social-media-scheduler-plans-compared) puts eight free tiers side by side. If your real problem is writing for both networks at once, [scheduling to X and LinkedIn together](/blog/schedule-twitter-linkedin-one-click) shows where the character counts and the code break.
 
-### Step 2: Create Your Socipub Account
-[Sign up for free](/sign-up) — no credit card needed. Upgrade to Pro later if you need unlimited posts.
-
-### Step 3: Connect Your Social Accounts
-Link Twitter/X and LinkedIn via OAuth. Each connection is secure, revocable, and takes under a minute.
-
-### Step 4: Rebuild Your Content Queue
-Use the [Calendar View](/scheduling) to schedule your posts. Socipub's drag-and-drop calendar makes it easy to plan a month of content in under an hour.
-
-### Step 5: Add LinkedIn to Your Workflow
-Socipub's **AI Rewrite** feature adapts your Twitter content for LinkedIn's professional tone automatically. This alone saves hours per week.
-
-### Step 6: Run Both in Parallel (Optional)
-Keep Typefully for thread creation and Socipub for scheduling. Many creators use this hybrid approach:
-- **Typefully** → Write and preview threads
-- **Socipub** → Schedule tweets + LinkedIn posts from the same content
-
-### Step 7: Cancel Typefully
-Once you're settled, cancel your Typefully subscription. At $19/mo for Socipub Pro, you'll save while getting broader platform coverage.
-
-## Hybrid Strategy: Best of Both Worlds
-
-| Tool | Purpose | Monthly Cost |
-|------|---------|:-----------:|
-| Typefully (Free) | Write Twitter threads | $0 |
-| Socipub (Free/Pro) | Schedule tweets + LinkedIn posts | $0-$19/mo |
-| **Total** | | **$0-$19/mo** |
-
-This combo gives you Typefully's excellent thread composer with Socipub's multi-platform scheduling — for less than Typefully Pro alone.
-
-## Beyond Scheduling: What Else Socipub Offers
-
-- **AI Scheduling** — Optimal posting times based on your historical engagement
-- **AI Rewrite** — One piece of content adapted for Twitter vs LinkedIn automatically
-- **Publishing Queue** — Set-and-forget content calendar
-- **Self-Hosting** — Deploy via Docker for complete data sovereignty
-- **GDPR Compliance** — EU hosting available
-- **Full API** — Integrate with your existing tools and workflows
-
-## The Verdict
-
-Typefully is an excellent Twitter thread tool — arguably the best available. But if your content strategy spans beyond Twitter, or if you value open source transparency and data control, Socipub is the more versatile choice.
-
-For indie hackers, creators, and small teams who post to both Twitter and LinkedIn, Socipub eliminates the need for two separate tools, reduces monthly costs, and gives you full control over your data — all while delivering the scheduling features you actually use.
-
-Coming off the old multi-column client? The [TweetDeck alternative guide](/blog/tweetdeck-alternative-open-source) covers the X Pro paywall shift and what replaced it.
-
-[Try Socipub free](/sign-up) — connect Twitter and LinkedIn, schedule your first post in under 2 minutes. No credit card, no time limit, no feature gates.
-
-<div class="prose-notice">
-<strong>Open source:</strong> socipub is MIT-licensed. <a href="https://github.com/joker1502/socipub">Star us on GitHub</a> and contribute to the roadmap.
-</div>
+[Start on Socipub free](/sign-up) — 5 posts a month, X and LinkedIn, no card, MIT code if you outgrow the cloud.
     `.trim(),
   },
+
   {
     slug: "tweetdeck-alternative-open-source",
     title: "TweetDeck Alternative: X Pro Costs $40 a Month Now (2026)",
