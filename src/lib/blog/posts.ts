@@ -680,7 +680,7 @@ What did not change is the composing model. A social set is one identity stretch
 
 The Free card reads: publish on six networks, advanced scheduling, agents, API and MCP, limited media uploads, 1 social set, 1 user, 10 posts a month.
 
-Two of those lines were upgrade bait a year ago. API and agent access used to be the thing you paid for. A free account can now hand scheduling to Claude or ChatGPT through MCP and still pay nothing. Between July and October 2026 the same card slid from 15 posts to 10 — the quota tightened quietly while the feature list grew.
+Two of those lines were upgrade bait a year ago. API and agent access used to be the thing you paid for. A free account can now hand scheduling to Claude or ChatGPT through MCP and still pay nothing. Two price trackers that archived the card through 2026 record the quota sliding from 15 posts to 10 between July and October — tightened quietly, while the feature list grew.
 
 Ten posts is one post every three days. Send each one to X and LinkedIn and you get 20 pieces of throughput a month, which is exactly the 60-post target below cut to a third.
 
