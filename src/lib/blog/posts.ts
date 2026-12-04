@@ -155,6 +155,7 @@ Zoho's free plan is the opposite surprise. Nobody markets it as generous, yet it
 - **Daily posting on X and LinkedIn, zero budget.** Buffer free, 3 channels, refill queue. It is the only free tier here that both includes X and has no monthly ceiling.
 - **Need a LinkedIn company page and a personal profile from one inbox.** Zoho Social free, then accept hand-composed posts.
 - **Tracking competitors more than posting.** Metricool free.
+- **Posting to LinkedIn only, on a budget.** Loomly runs a free plan that never appears on its pricing page: one user, three accounts, five posts a month. It's documented only in the help center, so most roundups miss it — [what it actually includes](/blog/loomly-alternative-open-source).
 - **Client approvals with a team.** Planable free, with the 50-post ceiling in mind, since unlimited users and workspaces are genuinely free.
 - **Longevity over features.** Self-host. No vendor can retire a plan you run yourself.
 - **A recycled library rather than a calendar.** That is a different product category; [MeetEdgar's two-tier structure](/blog/meetedgar-alternative-open-source) is the current benchmark, and its 20 included seats beat most team plans here.
@@ -1106,164 +1107,115 @@ For creators who value data control, transparent pricing, and a tool that grows 
   },
   {
     slug: "loomly-alternative-open-source",
-    title: "Loomly Alternative: Free & Open Source Social Media Scheduler for Twitter & LinkedIn (2026)",
-    description: "Loomly starts at $32/mo. Socipub is the free open source alternative with unlimited posts, AI scheduling, self-hosting, and no per-user fees. Compare and save.",
-    date: "2026-07-27",
-    readTime: "6 min read",
-    tags: ["alternatives", "comparison", "loomly", "open-source"],
+    title: "Loomly Alternative (2026): No Twitter, a Hidden Free Plan",
+    description: "Loomly's support page no longer lists Twitter/X, and its free plan sits outside the pricing page. Real prices, the 4th-user cliff, and the switch case.",
+    date: "2026-12-04",
+    readTime: "8 min read",
+    tags: ["alternatives", "comparison", "loomly"],
     content: `
-Loomly has built a reputation as a user-friendly social media calendar tool, popular among brands and agencies for its visual planning and team collaboration. But with plans starting at $32/month and per-user pricing that scales fast, it can feel expensive for indie hackers and solo creators — especially if you only need Twitter and LinkedIn scheduling.
+The strongest reason to leave Loomly this year isn't money. It's that Loomly does not publish to X anymore.
 
-Socipub offers a radically different approach: open source, self-hostable, and free to start. Here's a detailed comparison to help you decide which tool fits your workflow and budget.
+I found that out while rewriting this page, and it changed the shape of the whole thing. If you post once to X and once to LinkedIn, Loomly now covers half your workflow. Nearly every "Loomly alternative" table still online, including the version of this article that ran from July to December 2026, gives Twitter a green check.
 
-## Loomly vs Socipub: Feature Comparison
+## Loomly's own platform list has no Twitter/X on it
 
-| Feature | Loomly Base ($32/mo) | Loomly Standard ($59/mo) | Loomly Premium ($129/mo) | Socipub Free | Socipub Pro ($19/mo) |
-|---------|:-------------------:|:-----------------------:|:------------------------:|:-----------:|:-------------------:|
-| Social Accounts | 5 | 10 | 25 | 2 | Unlimited |
-| Users | 1 | 6 | 14 | 1 | 1 |
-| Scheduled Posts | Unlimited | Unlimited | Unlimited | 5/mo | Unlimited |
-| Calendar View | ✅ | ✅ | ✅ | ✅ | ✅ |
-| AI Post Ideas | ❌ | ❌ | ✅ | ❌ | ❌ |
-| AI Scheduling | ❌ | ❌ | ❌ | ❌ | ✅ |
-| AI Rewrite | ❌ | ❌ | ❌ | ❌ | ✅ |
-| Open Source | ❌ Proprietary | ❌ Proprietary | ❌ Proprietary | ✅ MIT | ✅ MIT |
-| Self-Hosting | ❌ | ❌ | ❌ | ✅ Docker | ✅ Docker |
-| EU Data Hosting | ❌ | ❌ | ❌ | ✅ | ✅ |
-| API Access | ❌ | ✅ | ✅ | ✅ Full | ✅ Full |
-| LinkedIn Support | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Twitter/X Support | ✅ | ✅ | ✅ | ✅ | ✅ |
+The help article "Which social media platforms does Loomly support?" was last edited on 2026-05-06. Its list reads: Facebook, Instagram, Pinterest, LinkedIn, Google Business Profile, YouTube, Snapchat, TikTok, Threads, and Blue Sky. Instagram is printed twice. Twitter appears zero times.
 
-> **Bottom line:** Loomly is a polished team collaboration tool with a beautiful calendar. But Socipub delivers the core scheduling features creators actually use — cross-platform posting, calendar management, AI optimization — at a fraction of the cost, with the added freedom of open source and self-hosting.
+I searched Loomly's help center for "Twitter" on 2026-12-04 and got no articles back. There is no removal notice, no sunset date, and no guidance on what happens to already-published tweets. That absence is worth knowing about: I cannot tell you when X support stopped, only that it is absent from the current documentation and that no page contradicts it.
 
-## What Loomly Does Well
+Here's the part I have to own. The July 2026 version of this post carried a row reading "Twitter/X Support ✅" and a section headed "Twitter + LinkedIn focused creators." Both shipped after Loomly had already stopped listing X. I built a comparison on a table I never re-read at the source, which is the same mistake every content-aggregator makes.
 
-Loomly's core strengths revolve around its visual calendar and team workflows:
+Practical effect: Loomly schedules to nine networks, and X is not one of them. For an X-first creator it isn't a cheaper alternative to anything. It's a different product.
 
-- **Visual calendar** — Loomly's calendar is genuinely polished. Drag-and-drop, color-coded posts, and social media previews make planning a visual pleasure.
-- **Team collaboration** — Loomly is built for teams. Roles, approval workflows, and shared calendars are thoughtfully designed for multi-person publishing.
-- **Content library** — Store and reuse post templates, images, and links across your team.
-- **Post ideas** — Automated suggestions based on social media holidays and trending topics (premium tier).
-- **Broad platform support** — Twitter/X, LinkedIn, Facebook, Instagram, TikTok, Pinterest, YouTube, Google Business Profile.
+## Seats are bundled, so the per-user argument is dead
 
-These features shine for marketing teams and agencies managing multiple brand accounts with several team members. The approval workflow alone saves hours for teams that need content review cycles.
+Loomly now charges by plan, not by person. Starter covers 12 social accounts and 3 users for $65 a month, or $49 a month when you pay the year up front ($588). Beyond covers 60 accounts and unlimited users for $332 monthly, or $249 monthly on the yearly ($2,988). Enterprise starts at 61 accounts and is quote-only.
 
-## Where Loomly Falls Short
+Three numbers explain the ladder better than the tier names do.
 
-### 1. Per-User Pricing Escalates Quickly
+| What you measure | Starter | Beyond |
+|------------------|:-------:|:------:|
+| Cost per seat at full occupancy | $16.33/mo (3 seats) | $12.45/mo (20 seats) |
+| Cost to add one more person | +$200/mo, no add-on path | none, unlimited |
+| Cost per social account per year | $49.00 | $49.80 |
 
-Loomly charges **per user**, not per account. This means every team member adds to the monthly bill:
+Beyond is not a volume discount on accounts. It costs slightly more per account than Starter does. What the extra $200 a month buys you is headcount and five features: custom branding, a branded subdomain, custom logo and favicon, custom roles and workflows, a hashtag manager, calendar 2FA enforcement, scheduled reports, and a bigger AI allowance.
 
-| Plan | Price | Users | Cost per User |
-|------|:----:|:-----:|:------------:|
-| Base | $32/mo | 1 | $32/mo |
-| Standard | $59/mo | 6 | ~$10/mo |
-| Premium | $129/mo | 14 | ~$9/mo |
-| Advanced | $269/mo | 30 | ~$9/mo |
+The harsh line sits at the fourth person. Loomly publishes no per-seat add-on below 60 accounts; its help article on customizing a plan sends you to the pre-made plans instead, and only above 60 accounts can you buy more in blocks of ten. A four-person team therefore pays $332 monthly or $249 yearly, which is $62.25 a head at that headcount. At ten people the same bill works out to $24.90 a head. The pricing rewards a team of three or a team of fifteen and punishes everything in between.
 
-For a solo creator, $32/mo is steep for basic scheduling features. For a two-person team on the Standard plan, that's $59/mo — and you're still limited to 10 social accounts.
+Two more things the cards don't say out loud. A yearly subscription cannot be terminated early, which its FAQ states plainly, so the 25% discount is a twelve-month commitment rather than a discount you can walk away from. Refunds are available if requested within 60 days of payment on annual plans, and within 20 days on monthly ones.
 
-Socipub Pro costs **$19/mo** for one user with unlimited accounts. The Team plan ($49/mo) covers 3 users with all features — compared to Loomly's Standard at $59/mo for 6 users (but only 10 accounts).
+And "12 social accounts" does not mean twelve networks. Loomly counts one account per platform per calendar: three Facebook pages require three calendars and consume three accounts, while the same account connected to several calendars is only counted once.
 
-### 2. AI Features Locked Behind Premium Tiers
+> **The Wayback check nobody ran:** the 2026-07-14 snapshot of loomly.com/pricing already showed Starter at $65/$49 and Beyond at $332/$249. The ladder this article used for five months — Base $32, Standard $59, Premium $129, Advanced $269, billed per user — was replaced in Loomly's 2025 repricing, and its own update note says accounts cannot be reverted to earlier plans. I quoted a page that no longer existed.
 
-Loomly's AI features are concentrated on the most expensive plans:
+## There is a free plan, and it lives outside the pricing page
 
-- **AI Post Ideas** — Premium plan ($129/mo) and above
-- **AI Content Suggestions** — Enterprise-grade, Advanced plan ($269/mo)
-- **No AI Rewrite or AI Scheduling** — Loomly's AI is focused on generating ideas, not optimizing your posting workflow
+Loomly's help center carries an article called "New Free plan," updated 2026-08-31. It gives you one user, three social accounts, and five posts per month.
 
-Socipub Pro ($19/mo) includes **AI Scheduling** (optimal posting times based on your engagement patterns) and **AI Rewrite** (adapt content for Twitter vs LinkedIn automatically).
+The five-post cap is the unusual part. It's a rolling window, not a calendar-month reset. What consumes a slot is the moment you create the post, not when it publishes, and each slot frees up exactly one month later on the same date. Create posts on August 1, 5, 10, 20 and 25 and you're frozen until September 1, when the first slot returns and then the rest follow one by one.
 
-### 3. No Self-Hosting or Open Source
+The free tier is not a crippled shell, either. Direct publishing, hashtag manager, the Ideas Board, post previews, Google Drive and Canva and Giphy imports, Loomly Studio, slideshow creation, the analytics dashboard, report export, list and calendar and post views, the mobile apps, Zapier, and two-factor authentication all ship with it.
 
-Loomly is fully proprietary SaaS. Your content calendar, scheduled posts, and analytics live on Loomly's US-based servers with no option to:
+Two caveats. The pricing page never links to the free plan, so you only find it if you read the help center. And the article warns that "experience might vary and the Free Plan might not be available for all users" — availability is per account, not universal. Third-party comparisons published in October 2026 disagree with each other about whether Loomly even has a free tier, which is what happens when a plan exists in documentation but not on the sales page.
 
-- Self-host for complete data sovereignty
-- Audit the source code for security or compliance
-- Customize features to your exact workflow
-- Guarantee GDPR compliance with EU hosting
+Here is how the tiers line up against ours. I've left in the rows where we lose.
 
-Socipub is fully **open source (MIT)** and [self-hostable via Docker](/features). Your data stays on your infrastructure — not a third-party's servers.
+| | Loomly Free | Loomly Starter | Socipub Free | Socipub Pro |
+|--|:----------:|:--------------:|:------------:|:-----------:|
+| Price | $0, availability varies | $65/mo or $49/mo yearly ($588) | $0 | $19/mo, $190 yearly |
+| Social accounts | 3 | 12 | 2 platforms | no account limit |
+| Seats | 1 | 3 | 1 | 1 |
+| Posts per month | 5, rolling from creation date | unlimited | 5 | unlimited |
+| Networks | 9, no X | 9, no X | X and LinkedIn | X and LinkedIn |
+| Posts to X | No | No | Yes | Yes |
+| Images, media, slideshows | Yes | Yes | No | No |
+| Approval workflows | No | Yes | No | No |
+| Scheduled reports | No | No | No | No |
+| Self-host the code | No | No | Yes, MIT | Yes, MIT |
 
-### 4. Overkill for Simple Needs
+Our Team tier at $49 adds five seats, bulk import, and API access. It does not add images, approvals, or a tenth network.
 
-Loomly's feature set is designed for teams managing multiple brand accounts. If you're a solo creator who primarily posts to Twitter and LinkedIn, you're paying for:
+## What Loomly does that we can't
 
-- Approval workflows (no one to approve but yourself)
-- Multi-user roles (you're the only user)
-- Content library with team folders (you work alone)
-- 5+ unused social account slots
+Nine networks against our two. Instagram, TikTok, Threads, Blue Sky, Pinterest, YouTube, Google Business Profile, Facebook and Snapchat are all outside our reach, and no amount of pricing cleverness changes that. If Reels or Shorts are part of your week, stop comparing and stay.
 
-Socipub strips away the enterprise complexity and delivers focused scheduling for the platforms creators actually use.
+Then the studio: Loomly generates captions, images and variations inside the tool, builds slideshows, and runs AI replies on comments and DMs. Our editor takes text and nothing else. X posts go out through the single-tweet endpoint, LinkedIn through the legacy ugcPosts endpoint with the media category set to none, so a post with a screenshot attached won't carry the screenshot.
 
-## When to Keep Loomly
+Collaboration is the third gap. Starter includes approval workflows with defined roles, which matters the moment someone other than you has to sign off. We have no approval state at all.
 
-✅ **Marketing teams with 3+ users** — Loomly's approval workflows and role management shine in team environments
-✅ **Multi-brand management** — If you manage 5+ different brands or clients, Loomly's account separation is robust
-✅ **Platform coverage beyond Twitter/LinkedIn** — Loomly supports TikTok, Instagram, Pinterest, YouTube, and more
-✅ **You need post idea generation** — Loomly's Premium tier AI post suggestions are genuinely useful for content planning
+## Where the money actually lands
 
-## When to Switch to Socipub
+Sixty posts a month is the baseline I keep using, because that's one post to X and one to LinkedIn every day.
 
-✅ **Solo creators and indie hackers** — Paying $32/mo for a single user is hard to justify when Socipub Pro covers your needs at $19/mo
-✅ **Small teams (1-3 people)** — Socipub Team plan ($49/mo) vs Loomly Standard ($59/mo) — less cost, unlimited accounts
-✅ **Self-hosters and privacy-conscious users** — Full data control and open source transparency
-✅ **Twitter + LinkedIn focused creators** — Socipub was purpose-built for this workflow
-✅ **Budget-minded founders** — Save $156/year even on Pro, and the Free plan has no time limit
+| Situation | Loomly | Socipub | Verdict |
+|-----------|:------:|:-------:|---------|
+| Solo, X and LinkedIn daily | $588/yr, and cannot post to X | $190/yr | Loomly can't do the job at any price |
+| Solo, LinkedIn only | $588/yr | $190/yr | $398/yr saved, minus media and approvals |
+| Team of 3 | $588/yr | $490/yr, 5 seats | $98/yr, thin margin |
+| Team of 4 | $2,988/yr, no 4th seat for sale | $490/yr | $2,498/yr, different tools |
+| 12 accounts, one person | $588/yr | not offered | stay put |
 
-## Migration Guide: Moving from Loomly to Socipub
+Per post, Loomly Starter works out to $0.82 at the yearly rate and $1.08 monthly. Pro is $0.32 monthly and $0.26 at the yearly rate. For a LinkedIn-only creator the honest reading is that Loomly's extra $398 a year buys a media studio, approval flows and ten more networks — if you use them, that's fair value and I won't pretend otherwise.
 
-### Step 1: Export Your Loomly Data
+## Migration, in three steps that survive contact with reality
 
-Loomly → Account → Export. Download your scheduled posts, drafts, and publishing history as CSV. Loomly exports include post content, scheduled dates, and attached media.
+**Move the content out.** Export what your plan exposes; the compare table lists report export and content export on both paid tiers. Expect a spreadsheet, not a portable object. Neither side uses a shared format, so treat the export as reference material rather than a file you'll import.
 
-### Step 2: Create Your Socipub Account
+**Connect two accounts.** Sign up, then authorise X and LinkedIn through OAuth. Those are the only two providers our code ships with, and both links are revocable from settings without touching the other.
 
-[Sign up for free](/sign-up) — no credit card needed. The Free plan gives you 5 posts/month with no time limit, enough to evaluate the workflow.
+**Rebuild the queue by hand.** Bulk import starts at Team, so on Pro you paste posts one at a time. Content categories and recurring posts have no equivalent here — repeating a post means scheduling it again. Run both tools for a fortnight while the accounts you still need on Instagram keep publishing from Loomly.
 
-### Step 3: Connect Your Social Accounts
+One operational note before you switch. Our scheduler picks up ten due rows per pass, and if either network rejects a post it marks the whole row failed and does not retry. Check that failed list daily for the first week. It's a known rough edge, and I'd rather you hear it from me than discover it on day three.
 
-Link Twitter/X and LinkedIn via OAuth. Each connection is secure, revocable, and takes under a minute.
-
-### Step 4: Rebuild Your Content Queue
-
-Use the [Calendar View](/scheduling) to schedule your posts. The drag-and-drop calendar is similar to Loomly's, making the transition intuitive. Socipub's AI Scheduling highlights optimal posting times — a feature Loomly doesn't offer at any tier.
-
-### Step 5: Add LinkedIn to Your Workflow
-
-If you've been using Loomly primarily for one platform, Socipub makes cross-platform posting seamless. Use **AI Rewrite** to adapt a single piece of content for both Twitter and LinkedIn in seconds.
-
-### Step 6: Run Both in Parallel (Optional)
-
-Keep Loomly active for 1-2 weeks while you get comfortable with Socipub. This is especially useful if you manage platforms beyond Twitter and LinkedIn — you can gradually transition your scheduling workflow.
-
-### Step 7: Cancel Loomly
-
-Cancel through your Loomly dashboard. At Socipub Pro's $19/mo, you'll save **$156/year** compared to Loomly Base. For a two-person team switching from Loomly Standard ($59/mo) to Socipub Team ($49/mo), that's **$120/year saved**.
-
-## Cost Comparison: Loomly vs Socipub
-
-| Scenario | Loomly | Socipub | Annual Savings |
-|----------|:------:|:-------:|:--------------:|
-| Solo creator, 2 platforms | $32/mo | $19/mo (Pro) | **$156/year** |
-| Solo creator, starting out | $32/mo | $0/mo (Free) | **$384/year** |
-| 2-person team, 5 accounts | $59/mo | $49/mo (Team) | **$120/year** |
-| 2-person team, unlimited accounts | $59/mo (10 max) | $49/mo (unlimited) | **$120/year + flexibility** |
-
-## The Verdict
-
-Loomly is a polished, team-friendly social media calendar with excellent visual planning and collaboration features. For agencies and marketing teams managing multiple brands, it's a solid choice.
-
-But for indie hackers, solo creators, and small teams focused on Twitter and LinkedIn, Loomly's per-user pricing and enterprise feature set are overkill. Socipub delivers the scheduling features you actually need — cross-platform posting, calendar management, AI optimization, and full data control — at a price that makes sense for a growing business.
-
-[Try Socipub free](/sign-up) — connect Twitter and LinkedIn, schedule your first cross-platform post in under 2 minutes. No credit card, no team approval workflow required.
+Start on the [free plan](/sign-up) and see whether five posts a month is enough to test the workflow. If X and LinkedIn are your channels, the [$19 Pro tier](/pricing) removes the cap, and the code stays yours under MIT if you'd rather run it yourself — details in the [self-hosting guide](/blog/self-host-socipub-docker). If you need Instagram and a calendar full of media previews, [Buffer's free tier](/blog/buffer-alternative-open-source) covers more networks at zero cost than Loomly's paid entry tier, and the [free-plan comparison](/blog/free-social-media-scheduler-plans-compared) covers the rest.
 
 <div class="prose-notice">
 <strong>Open source:</strong> socipub is MIT-licensed. <a href="https://github.com/joker1502/socipub">Star us on GitHub</a> and contribute to the roadmap.
 </div>
     `.trim(),
   },
+
   {
     slug: "coschedule-alternative-open-source",
     title: "CoSchedule Alternative for a Team Content Calendar (2026)",
